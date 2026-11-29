@@ -1,39 +1,39 @@
 {
  "node": "MUSE-NODE",
  "label": "Muse VM",
- "ts": 1795937805,
+ "ts": 1795989292,
  "tz": "Asia/Jakarta (WIB)",
  "cpu": {
   "model": "AMD EPYC 9D25 126-Core Processor",
   "cores": 4,
-  "percent": 36.7,
+  "percent": 4.0,
   "per_core": [
-   58.6,
-   62.1,
-   12.9,
-   27.6
+   0.0,
+   3.2,
+   0.0,
+   0.0
   ],
   "load": [
-   1.95,
-   1.77,
-   1.93
+   0.35,
+   0.12,
+   0.06
   ]
  },
  "ram": {
   "total_gb": 7.75,
-  "used_gb": 6.6,
-  "percent": 85.2
+  "used_gb": 7.21,
+  "percent": 93.0
  },
  "disk": {
   "total_gb": 161.0,
-  "used_gb": 109.2,
-  "percent": 67.8
+  "used_gb": 98.3,
+  "percent": 61.0
  },
  "gpu": null,
- "uptime_s": 3465,
+ "uptime_s": 3819,
  "net": {
-  "rx_total_mb": 40.8,
-  "tx_total_mb": 0.2,
+  "rx_total_mb": 0.0,
+  "tx_total_mb": 0.0,
   "rx_kbs": null,
   "tx_kbs": null
  },
