@@ -1,14 +1,16 @@
-// Monitor Muse x Colab v2 — realtime engine
-// Sumber data: endpoint live (⚙ / ?api=) bila disetel, selain itu data/*.json
-// dari repo (diperbarui terjadwal dari VM Muse). Polling 2 detik.
+// Monitor Muse x Colab v3 — realtime engine
+// Sumber data berurutan: (1) endpoint live ⚙ bila disetel, (2) kvdb.io —
+// VM Muse & Colab memposting stats ke sana tiap beberapa detik,
+// (3) data/*.json di repo sebagai cadangan. Polling 2 detik.
 const POLL_MS = 2000;
+const REALTIME = "https://kvdb.io/EA86ZxjACymSGSV4ee2kgH";
 const qs = new URLSearchParams(location.search);
 let liveApi = qs.get("api") || localStorage.getItem("liveApi") || "";
 if (qs.get("api")) localStorage.setItem("liveApi", liveApi);
 
 const NODES = [
-  { key: "muse", file: "data/muse.json", api: "/api/muse", el: "node-muse", name: 'Muse <span class="cyan">VM</span>', id: "MUSE-NODE" },
-  { key: "colab", file: "data/colab.json", api: "/api/colab", el: "node-colab", name: 'Colab <span class="cyan">T4</span>', id: "CLB-NODE" },
+  { key: "muse", file: "data/muse.json", api: "/api/muse", rt: REALTIME + "/muse", el: "node-muse", name: 'Muse <span class="cyan">VM</span>', id: "MUSE-NODE" },
+  { key: "colab", file: "data/colab.json", api: "/api/colab", rt: REALTIME + "/colab", el: "node-colab", name: 'Colab <span class="cyan">T4</span>', id: "CLB-NODE" },
 ];
 const hist = { museCpu: [], museNet: [], colabCpu: [], colabNet: [] };
 const prevNet = {};
@@ -112,12 +114,25 @@ function render(cfg, d) {
   if (cfg.key === "colab" && gpu) { $("heroColabGpu").textContent = gpu.util_percent + "%"; $("heroColabVram").textContent = "VRAM " + (gpu.vram_used_mb / 1024).toFixed(1) + "/15 GB · " + gpu.temp_c + "°C"; }
 }
 
+async function fetchJson(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
 async function loadOne(cfg) {
-  const url = liveApi ? liveApi.replace(/\/$/, "") + cfg.api : cfg.file + "?t=" + Date.now();
   try {
-    const r = await fetch(url, { cache: "no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    render(cfg, await r.json());
+    let d = null;
+    if (liveApi) {
+      d = await fetchJson(liveApi.replace(/\/$/, "") + cfg.api);
+    } else {
+      // realtime dulu; cadangan file repo bila realtime kosong/lebih lama
+      let rt = null, file = null;
+      try { rt = await fetchJson(cfg.rt + "?t=" + Date.now()); } catch (e) { /* abaikan */ }
+      try { file = await fetchJson(cfg.file + "?t=" + Date.now()); } catch (e) { /* abaikan */ }
+      d = rt && file ? (rt.ts >= file.ts ? rt : file) : (rt || file);
+      if (!d) throw new Error("semua sumber gagal");
+    }
+    render(cfg, d);
     lastOkAt = Date.now();
   } catch (e) {
     if (!lastData[cfg.key]) $(cfg.el).innerHTML = `<div class="node-head"><span class="node-name">${cfg.name}</span></div><p class="err">Data belum tersedia (${e.message}).</p>`;
@@ -135,14 +150,14 @@ function tick() {
   pill.textContent = liveApi ? (ok ? "● LIVE API" : "API PUTUS") : (ok ? "● TERHUBUNG" : "MENYAMBUNG…");
   pill.className = "conn" + (ok ? " live" : " stale");
 }
-$("heroMode").textContent = liveApi ? "Live API" : "GitHub";
+$("heroMode").textContent = liveApi ? "Live API" : "Realtime";
 $("reloadBtn").addEventListener("click", loadAll);
 $("apiBtn").addEventListener("click", () => {
   const v = prompt("Endpoint live (kosongkan untuk mode GitHub):", liveApi);
   if (v === null) return;
   liveApi = v.trim();
   if (liveApi) localStorage.setItem("liveApi", liveApi); else localStorage.removeItem("liveApi");
-  $("heroMode").textContent = liveApi ? "Live API" : "GitHub";
+  $("heroMode").textContent = liveApi ? "Live API" : "Realtime";
   loadAll();
 });
 loadAll();

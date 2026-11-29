@@ -14,14 +14,17 @@ CPU Engine + grafik riwayat, Internet & Jaringan (sparkline). Badge jujur tiga t
 - Polling **2 detik**, jam WIB live, umur data bergerak tiap detik, grafik riwayat CPU & jaringan.
 - **Mobile-first + PWA**: layout responsif (1 kolom HP, 2 kolom desktop), tombol sentuh besar,
   `manifest.json` — dari browser HP: *Tambahkan ke Layar Utama* jadi aplikasi.
+- **Realtime via kvdb.io (v3)**: `collector/realtime_push.py` berjalan terus di VM Muse
+  dan memposting stats ke bucket kvdb tiap 5 detik; dashboard membacanya tiap 2 detik —
+  angka & grafik CPU/RAM bergerak mengikuti pemakaian asli. `data/*.json` di repo tetap
+  jadi cadangan bila gudang realtime kosong. Badge: LIVE <10 dtk, SEGAR <6 mnt, STALE selebihnya.
 - **Mode Live API**: tombol ⚙ untuk menyetel endpoint live (tersimpan di perangkat);
   `collector/live_server.py` menyajikan `/api/muse` segar di setiap request dari VM Muse.
-  Catatan: VM Muse tidak punya egress internet langsung, jadi dari luar lingkungan Muse
-  jalur datanya tetap terjadwal lewat repo ini (±5 menit) — makanya badge SEGAR ada.
 
 ## Cara data mengalir
 
-Dashboard statis membaca `data/muse.json` dan `data/colab.json` (polling 2 detik).
+Dashboard membaca (berurutan): endpoint ⚙ bila disetel → kvdb.io (realtime) →
+`data/muse.json` / `data/colab.json` di repo (cadangan). Polling 2 detik.
 
 - **Muse**: jalankan di VM Muse —
   `python3 collector/collect_muse.py --loop 10` (stdlib murni, baca /proc).

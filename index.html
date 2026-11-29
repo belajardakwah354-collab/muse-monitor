@@ -40,11 +40,11 @@
 </main>
 
 <footer>
-  <p><b>Cara data mengalir:</b> VM Muse tidak punya jalur internet langsung, jadi datanya dikirim
-  terjadwal ke repo GitHub ini (tiap ±5 menit) dan dashboard membacanya dari sana — badge
-  <b>LIVE</b> &lt;10 dtk, <b>SEGAR</b> &lt;6 mnt, <b>STALE</b> selebihnya. Colab segar setiap
-  collector-nya dijalankan di notebook. Mode realtime penuh: setel endpoint live lewat tombol ⚙
-  (tersimpan di perangkat ini).</p>
+  <p><b>Cara data mengalir:</b> VM Muse &amp; Colab memposting stats mereka ke gudang
+  realtime (kvdb.io) tiap beberapa detik; dashboard ini membacanya tiap 2 detik — badge
+  <b>LIVE</b> &lt;10 dtk, <b>SEGAR</b> &lt;6 mnt, <b>STALE</b> selebihnya. Bila gudang realtime
+  kosong, dashboard jatuh ke data cadangan di repo GitHub. Colab bergerak selama sesi
+  notebook-nya menjalankan collector.</p>
   <p>Di HP: buka menu browser → <b>Tambahkan ke Layar Utama</b> untuk jadi aplikasi.</p>
 </footer>
 

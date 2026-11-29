@@ -9,8 +9,9 @@
 
 import json, subprocess, time, os, urllib.request
 
-LOOP = False          # True = kirim ulang tiap 60 detik
-INTERVAL = 60
+LOOP = True           # True = kirim ulang terus tiap INTERVAL detik (realtime)
+INTERVAL = 10
+KVDB_COLAB = "https://kvdb.io/EA86ZxjACymSGSV4ee2kgH/colab"  # gudang realtime dashboard
 
 def sh(cmd):
     try:
@@ -66,13 +67,22 @@ while True:
     data = collect()
     with open("/content/colab.json", "w") as f:
         json.dump(data, f, indent=1)
+    # 1) realtime: POST ke kvdb (yang dibaca dashboard tiap 2 detik)
+    try:
+        req = urllib.request.Request(KVDB_COLAB, data=json.dumps(data).encode(),
+                                     headers={"Content-Type": "application/json"},
+                                     method="POST")
+        urllib.request.urlopen(req, timeout=10).read()
+        print("Realtime OK -> kvdb /colab", flush=True)
+    except Exception as e:
+        print("POST kvdb gagal:", e, flush=True)
+    # 2) cadangan: tmpfiles (jalur pulang terbukti untuk diambil Muse)
     out = sh("curl -s -F 'file=@/content/colab.json' https://tmpfiles.org/api/v1/upload")
     try:
         url = json.loads(out)["data"]["url"]
         print("colab.json TERUNGGAH:", url.replace("tmpfiles.org/", "tmpfiles.org/dl/"))
     except Exception:
-        print("Upload gagal, JSON tetap tersimpan di /content/colab.json:", out[:200])
-    print(json.dumps(data, indent=1))
+        print("Upload tmpfiles gagal, JSON tetap di /content/colab.json:", out[:200])
     if not LOOP:
         break
     time.sleep(INTERVAL)
