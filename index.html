@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse × Colab — Monitor</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Monitor <span class="accent">Muse × Colab</span></h1>
+    <p class="sub">Dua mesin Semut dalam satu layar — VM Muse &amp; Google Colab Pro (Tesla T4)</p>
+  </div>
+  <button id="reloadBtn" class="btn">↻ Reload</button>
+</header>
+
+<main id="board">
+  <section class="node" id="node-muse"></section>
+  <section class="node" id="node-colab"></section>
+</main>
+
+<footer>
+  <p>Data Muse: <code>collector/collect_muse.py</code> di VM Muse → <code>data/muse.json</code> ·
+     Data Colab: jalankan <code>collector/collect_colab.py</code> di notebook Colab → unggah <code>colab.json</code>.
+     Dashboard menyegarkan tiap 5 detik; badge LIVE hanya jika data &lt; 45 detik.</p>
+  <p id="footNote"></p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

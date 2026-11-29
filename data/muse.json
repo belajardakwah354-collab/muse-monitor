@@ -1,0 +1,41 @@
+{
+ "node": "MUSE-NODE",
+ "label": "Muse VM",
+ "ts": 1795937805,
+ "tz": "Asia/Jakarta (WIB)",
+ "cpu": {
+  "model": "AMD EPYC 9D25 126-Core Processor",
+  "cores": 4,
+  "percent": 36.7,
+  "per_core": [
+   58.6,
+   62.1,
+   12.9,
+   27.6
+  ],
+  "load": [
+   1.95,
+   1.77,
+   1.93
+  ]
+ },
+ "ram": {
+  "total_gb": 7.75,
+  "used_gb": 6.6,
+  "percent": 85.2
+ },
+ "disk": {
+  "total_gb": 161.0,
+  "used_gb": 109.2,
+  "percent": 67.8
+ },
+ "gpu": null,
+ "uptime_s": 3465,
+ "net": {
+  "rx_total_mb": 40.8,
+  "tx_total_mb": 0.2,
+  "rx_kbs": null,
+  "tx_kbs": null
+ },
+ "os": "Ubuntu 24.04 LTS"
+}
