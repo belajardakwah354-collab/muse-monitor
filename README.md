@@ -1,9 +1,14 @@
-# Muse × Colab Monitor
+# Muse × Colab × Kaggle Monitor
 
-Dashboard web (gaya dark seperti rujukan r4y.id) yang memantau **dua mesin sekaligus**:
+Dashboard web (gaya dark seperti rujukan r4y.id) yang memantau **tiga mesin sekaligus**:
 
 - **MUSE-NODE** — VM Muse: AMD EPYC 9D25, 4 vCPU, ±7,75 GB RAM, tanpa GPU, Ubuntu 24.04.
 - **CLB-NODE** — Google Colab Pro Semut: Tesla T4 15 GB, 2 vCPU, 12,67 GB RAM, CUDA 13.0.
+- **KGL-NODE** — Kaggle GPU gratis (ditambah 30 Nov 2026): 2× Tesla T4 16 GB (terpisah),
+  4 vCPU, 29 GB RAM, disk tersimpan 20 GB, kuota ±30 jam GPU/minggu, sesi maks 12 jam.
+  Collector: `collector/collect_kaggle.py` (sel di notebook Kaggle, POST kvdb kunci `/kaggle`).
+  Node ini hanya LIVE selama sesi Kaggle aktif — `data/kaggle.json` awalnya spek publik
+  berlabel jelas, bukan snapshot nyata, sampai collector pertama jalan.
 
 Kartu per node: Uptime + Load, Storage (donat), Memori RAM, Suhu GPU, GPU Engine + VRAM,
 CPU Engine + grafik riwayat, Internet & Jaringan (sparkline). Badge jujur tiga tingkat:

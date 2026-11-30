@@ -11,8 +11,9 @@ if (qs.get("api")) localStorage.setItem("liveApi", liveApi);
 const NODES = [
   { key: "muse", file: "data/muse.json", api: "/api/muse", rt: REALTIME + "/muse", el: "node-muse", name: 'Muse <span class="cyan">VM</span>', id: "MUSE-NODE" },
   { key: "colab", file: "data/colab.json", api: "/api/colab", rt: REALTIME + "/colab", el: "node-colab", name: 'Colab <span class="cyan">T4</span>', id: "CLB-NODE" },
+  { key: "kaggle", file: "data/kaggle.json", api: "/api/kaggle", rt: REALTIME + "/kaggle", el: "node-kaggle", name: 'Kaggle <span class="cyan">T4 ×2</span>', id: "KGL-NODE" },
 ];
-const hist = { museCpu: [], museNet: [], colabCpu: [], colabNet: [] };
+const hist = { museCpu: [], museNet: [], colabCpu: [], colabNet: [], kaggleCpu: [], kaggleNet: [] };
 const prevNet = {};
 const lastData = {};
 let lastOkAt = 0;
@@ -60,8 +61,11 @@ function render(cfg, d) {
   lastData[cfg.key] = d;
   const el = $(cfg.el), a = ageOf(d.ts), [cls, label] = tier(a);
   const gpu = d.gpu, healthy = d.cpu.percent < 90 && d.ram.percent < 95;
+  const gpuCount = (d.gpus && d.gpus.length) || (gpu ? 1 : 0);
   const spec = cfg.key === "colab"
     ? `Tesla T4 15 GB · ${d.cpu.cores} vCPU · ${d.ram.total_gb} GB RAM · CUDA ${d.cuda || "13.0"}`
+    : cfg.key === "kaggle"
+    ? `${gpuCount}× Tesla T4 16 GB (terpisah) · ${d.cpu.cores} vCPU · ${d.ram.total_gb} GB RAM · Kuota ±30 jam/mgg${d.cuda ? " · CUDA " + d.cuda : ""}`
     : `${d.cpu.model.replace(" 126-Core Processor", "")} · ${d.cpu.cores} vCPU · ${d.ram.total_gb} GB RAM · Tanpa GPU`;
   const gpuTemp = gpu ? `<div class="card"><div class="k">SUHU · GPU</div>
       <div class="big">${gpu.temp_c}°C</div><div class="${barClass(gpu.temp_c)}"><i style="width:${gpu.temp_c}%"></i></div>
@@ -71,7 +75,7 @@ function render(cfg, d) {
   const gpuEngine = gpu ? `<div class="card wide"><div class="k">GPU ENGINE <span class="r">${gpu.name} · ${gpu.vram_total_mb} MiB</span></div>
       <div class="big">${gpu.util_percent}<small> % util</small></div>
       <div class="${barClass(gpu.util_percent)}"><i style="width:${gpu.util_percent}%"></i></div>
-      <div class="small">VRAM ${(gpu.vram_used_mb / 1024).toFixed(1)} / ${(gpu.vram_total_mb / 1024).toFixed(0)} GB (${(100 * gpu.vram_used_mb / gpu.vram_total_mb).toFixed(0)}%)</div></div>` : "";
+      <div class="small">VRAM ${(gpu.vram_used_mb / 1024).toFixed(1)} / ${(gpu.vram_total_mb / 1024).toFixed(0)} GB (${(100 * gpu.vram_used_mb / gpu.vram_total_mb).toFixed(0)}%)${(d.gpus && d.gpus.length > 1) ? `<br>GPU 2: util ${d.gpus[1].util_percent}% · VRAM ${(d.gpus[1].vram_used_mb / 1024).toFixed(1)}/${(d.gpus[1].vram_total_mb / 1024).toFixed(0)} GB · ${d.gpus[1].temp_c}°C` : ""}</div></div>` : "";
   const cores = (d.cpu.per_core || []).map((p, i) =>
     `<div class="core"><span>Core ${i}</span><div class="${barClass(p)}"><i style="width:${p}%"></i></div><span class="cv">${p}%</span></div>`).join("");
   let netNow = d.net && d.net.rx_kbs != null ? d.net.rx_kbs : null;
@@ -112,6 +116,7 @@ function render(cfg, d) {
   drawSpark($("sparkNet-" + cfg.key), hist[cfg.key + "Net"], "#38bdf8");
   if (cfg.key === "muse") { $("heroMuseCpu").textContent = d.cpu.percent + "%"; $("heroMuseRam").textContent = "RAM " + d.ram.percent + "% · " + d.ram.used_gb + "/" + d.ram.total_gb + " GB"; }
   if (cfg.key === "colab" && gpu) { $("heroColabGpu").textContent = gpu.util_percent + "%"; $("heroColabVram").textContent = "VRAM " + (gpu.vram_used_mb / 1024).toFixed(1) + "/15 GB · " + gpu.temp_c + "°C"; }
+  if (cfg.key === "kaggle" && gpu) { const g2 = d.gpus && d.gpus[1]; $("heroKaggleGpu").textContent = gpu.util_percent + "%" + (g2 ? " / " + g2.util_percent + "%" : ""); $("heroKaggleVram").textContent = "VRAM " + (gpu.vram_used_mb / 1024).toFixed(1) + "/16 GB ×2 · " + gpu.temp_c + "°C"; }
 }
 
 async function fetchJson(url) {

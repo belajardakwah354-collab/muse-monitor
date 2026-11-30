@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Monitor Muse × Colab — Realtime</title>
+<title>Monitor Muse × Colab × Kaggle — Realtime</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -17,8 +17,8 @@
   <div class="brand">
     <img src="icon.svg" alt="" class="logo">
     <div>
-      <h1>Monitor <span class="accent">Muse × Colab</span></h1>
-      <p class="sub">VM Muse &amp; Google Colab Pro · <span id="clock">--:--:--</span> WIB</p>
+      <h1>Monitor <span class="accent">Muse × Colab × Kaggle</span></h1>
+      <p class="sub">VM Muse · Colab Pro · Kaggle GPU · <span id="clock">--:--:--</span> WIB</p>
     </div>
   </div>
   <div class="actions">
@@ -31,20 +31,23 @@
 <section class="hero" id="hero">
   <div class="hero-card"><span class="hk">CPU · MUSE VM</span><span class="hv" id="heroMuseCpu">—</span><span class="hs" id="heroMuseRam">RAM —</span></div>
   <div class="hero-card"><span class="hk">GPU · COLAB T4</span><span class="hv" id="heroColabGpu">—</span><span class="hs" id="heroColabVram">VRAM —</span></div>
+  <div class="hero-card"><span class="hk">GPU · KAGGLE T4 ×2</span><span class="hv" id="heroKaggleGpu">—</span><span class="hs" id="heroKaggleVram">VRAM —</span></div>
   <div class="hero-card"><span class="hk">MODE DATA</span><span class="hv small" id="heroMode">GitHub</span><span class="hs">Polling tiap 2 detik</span></div>
 </section>
 
 <main id="board">
   <section class="node" id="node-muse"><p class="loading">Memuat data Muse…</p></section>
   <section class="node" id="node-colab"><p class="loading">Memuat data Colab…</p></section>
+  <section class="node" id="node-kaggle"><p class="loading">Memuat data Kaggle…</p></section>
 </main>
 
 <footer>
-  <p><b>Cara data mengalir:</b> VM Muse &amp; Colab memposting stats mereka ke gudang
+  <p><b>Cara data mengalir:</b> VM Muse, Colab &amp; Kaggle memposting stats mereka ke gudang
   realtime (kvdb.io) tiap beberapa detik; dashboard ini membacanya tiap 2 detik — badge
   <b>LIVE</b> &lt;10 dtk, <b>SEGAR</b> &lt;6 mnt, <b>STALE</b> selebihnya. Bila gudang realtime
-  kosong, dashboard jatuh ke data cadangan di repo GitHub. Colab bergerak selama sesi
-  notebook-nya menjalankan collector.</p>
+  kosong, dashboard jatuh ke data cadangan di repo GitHub. Colab &amp; Kaggle bergerak selama
+  sesi notebook-nya menjalankan collector (Kaggle hanya selama sesi render aktif — kuota
+  GPU ±30 jam/minggu terbakar selama sesi terbuka).</p>
   <p>Di HP: buka menu browser → <b>Tambahkan ke Layar Utama</b> untuk jadi aplikasi.</p>
 </footer>
 
