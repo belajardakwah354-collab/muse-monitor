@@ -10,10 +10,17 @@ if (qs.get("api")) localStorage.setItem("liveApi", liveApi);
 
 const NODES = [
   { key: "muse", file: "data/muse.json", api: "/api/muse", rt: REALTIME + "/muse", el: "node-muse", name: 'Muse <span class="cyan">VM</span>', id: "MUSE-NODE" },
-  { key: "colab", file: "data/colab.json", api: "/api/colab", rt: REALTIME + "/colab", el: "node-colab", name: 'Colab <span class="cyan">T4</span>', id: "CLB-NODE" },
+  { key: "colab1", file: "data/colab1.json", api: "/api/colab1", rt: REALTIME + "/colab1", el: "node-colab1", name: 'Colab 1 <span class="cyan">Utama · Pro</span>', id: "CLB-1" },
+  { key: "colab2", file: "data/colab2.json", api: "/api/colab2", rt: REALTIME + "/colab2", el: "node-colab2", name: 'Colab 2 <span class="cyan">Akun 2</span>', id: "CLB-2" },
+  { key: "colab3", file: "data/colab3.json", api: "/api/colab3", rt: REALTIME + "/colab3", el: "node-colab3", name: 'Colab 3 <span class="cyan">Akun 3</span>', id: "CLB-3" },
+  { key: "colab4", file: "data/colab4.json", api: "/api/colab4", rt: REALTIME + "/colab4", el: "node-colab4", name: 'Colab 4 <span class="cyan">Akun 4</span>', id: "CLB-4" },
+  { key: "colab5", file: "data/colab5.json", api: "/api/colab5", rt: REALTIME + "/colab5", el: "node-colab5", name: 'Colab 5 <span class="cyan">Akun 5</span>', id: "CLB-5" },
+  { key: "colab6", file: "data/colab6.json", api: "/api/colab6", rt: REALTIME + "/colab6", el: "node-colab6", name: 'Colab 6 <span class="cyan">Akun 6</span>', id: "CLB-6" },
   { key: "kaggle", file: "data/kaggle.json", api: "/api/kaggle", rt: REALTIME + "/kaggle", el: "node-kaggle", name: 'Kaggle <span class="cyan">T4 ×2</span>', id: "KGL-NODE" },
 ];
-const hist = { museCpu: [], museNet: [], colabCpu: [], colabNet: [], kaggleCpu: [], kaggleNet: [] };
+const hist = {};
+NODES.forEach(n => { hist[n.key + "Cpu"] = []; hist[n.key + "Net"] = []; });
+let heroColabTs = 0;
 const prevNet = {};
 const lastData = {};
 let lastOkAt = 0;
@@ -25,10 +32,10 @@ function fmtUptime(s) {
   return (d ? d + "h " : "") + h + "j " + m + "m";
 }
 function fmtClock(ts) {
-  return new Date(ts * 1000).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Jakarta" });
+  return ts ? new Date(ts * 1000).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Jakarta" }) : "—";
 }
-function ageOf(ts) { return Math.max(0, Math.floor(Date.now() / 1000) - ts); }
-function ageTxt(a) { return a < 90 ? a + " dtk lalu" : a < 5400 ? Math.floor(a / 60) + " mnt lalu" : Math.floor(a / 3600) + " jam lalu"; }
+function ageOf(ts) { return ts ? Math.max(0, Math.floor(Date.now() / 1000) - ts) : Infinity; }
+function ageTxt(a) { return !isFinite(a) ? "belum pernah aktif" : a < 90 ? a + " dtk lalu" : a < 5400 ? Math.floor(a / 60) + " mnt lalu" : a < 90000 ? Math.floor(a / 3600) + " jam lalu" : Math.floor(a / 86400) + " hari lalu"; }
 function tier(a) { return a < 10 ? ["live", "LIVE"] : a < 360 ? ["fresh", "SEGAR"] : ["stale", "STALE"]; }
 function barClass(p) { return p >= 90 ? "bar crit" : p >= 70 ? "bar hot" : "bar"; }
 function donut(pct, usedLabel, sub) {
@@ -62,7 +69,7 @@ function render(cfg, d) {
   const el = $(cfg.el), a = ageOf(d.ts), [cls, label] = tier(a);
   const gpu = d.gpu, healthy = d.cpu.percent < 90 && d.ram.percent < 95;
   const gpuCount = (d.gpus && d.gpus.length) || (gpu ? 1 : 0);
-  const spec = cfg.key === "colab"
+  const spec = cfg.key.startsWith("colab")
     ? `Tesla T4 15 GB · ${d.cpu.cores} vCPU · ${d.ram.total_gb} GB RAM · CUDA ${d.cuda || "13.0"}`
     : cfg.key === "kaggle"
     ? `${gpuCount}× Tesla T4 16 GB (terpisah) · ${d.cpu.cores} vCPU · ${d.ram.total_gb} GB RAM · Kuota ±30 jam/mgg${d.cuda ? " · CUDA " + d.cuda : ""}`
@@ -115,7 +122,7 @@ function render(cfg, d) {
   drawSpark($("sparkCpu-" + cfg.key), hist[cfg.key + "Cpu"], "#22c55e");
   drawSpark($("sparkNet-" + cfg.key), hist[cfg.key + "Net"], "#38bdf8");
   if (cfg.key === "muse") { $("heroMuseCpu").textContent = d.cpu.percent + "%"; $("heroMuseRam").textContent = "RAM " + d.ram.percent + "% · " + d.ram.used_gb + "/" + d.ram.total_gb + " GB"; }
-  if (cfg.key === "colab" && gpu) { $("heroColabGpu").textContent = gpu.util_percent + "%"; $("heroColabVram").textContent = "VRAM " + (gpu.vram_used_mb / 1024).toFixed(1) + "/15 GB · " + gpu.temp_c + "°C"; }
+  if (cfg.key.startsWith("colab") && gpu && d.ts >= heroColabTs) { heroColabTs = d.ts; $("heroColabGpu").textContent = gpu.util_percent + "%"; $("heroColabVram").textContent = cfg.id + " · VRAM " + (gpu.vram_used_mb / 1024).toFixed(1) + "/15 GB · " + gpu.temp_c + "°C"; }
   if (cfg.key === "kaggle" && gpu) { const g2 = d.gpus && d.gpus[1]; $("heroKaggleGpu").textContent = gpu.util_percent + "%" + (g2 ? " / " + g2.util_percent + "%" : ""); $("heroKaggleVram").textContent = "VRAM " + (gpu.vram_used_mb / 1024).toFixed(1) + "/16 GB ×2 · " + gpu.temp_c + "°C"; }
 }
 

@@ -1,0 +1,46 @@
+{
+ "node": "CLB-5",
+ "label": "Colab 5 \u00b7 Akun 5 \u2014 Dormant",
+ "ts": 0,
+ "tz": "Asia/Jakarta (WIB)",
+ "source": "Dormant \u2014 sesi akun ini sedang mati agar tidak memakan kuota compute. Panel menyala LIVE otomatis saat akun dipakai render (collector posting ke kvdb /colab5).",
+ "cpu": {
+  "model": "Intel Xeon (Colab)",
+  "cores": 2,
+  "percent": 0,
+  "per_core": [],
+  "load": [
+   0,
+   0,
+   0
+  ]
+ },
+ "ram": {
+  "total_gb": 12.67,
+  "used_gb": 0,
+  "percent": 0
+ },
+ "disk": {
+  "total_gb": 112.6,
+  "used_gb": 0,
+  "percent": 0
+ },
+ "gpu": {
+  "name": "Tesla T4",
+  "vram_total_mb": 15360,
+  "vram_used_mb": 0,
+  "util_percent": 0,
+  "temp_c": 0,
+  "power_w": 0,
+  "sm_clock_mhz": 300
+ },
+ "cuda": "13.0",
+ "uptime_s": 0,
+ "net": {
+  "rx_total_mb": null,
+  "tx_total_mb": null,
+  "rx_kbs": 1.1,
+  "tx_kbs": null
+ },
+ "os": "Ubuntu (Colab runtime)"
+}

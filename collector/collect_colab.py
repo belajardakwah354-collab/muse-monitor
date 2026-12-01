@@ -11,7 +11,9 @@ import json, subprocess, time, os, urllib.request
 
 LOOP = True           # True = kirim ulang terus tiap INTERVAL detik (realtime)
 INTERVAL = 10
-KVDB_COLAB = "https://kvdb.io/EA86ZxjACymSGSV4ee2kgH/colab"  # gudang realtime dashboard
+ACCOUNT_NO = 1        # <-- GANTI sesuai akun Colab sesi ini (1 = utama, 2-6 = akun cadangan)
+ACCOUNT_LABEL = "Semut Nada Ceria (Pro)" if ACCOUNT_NO == 1 else f"Akun {ACCOUNT_NO}"
+KVDB_COLAB = f"https://kvdb.io/EA86ZxjACymSGSV4ee2kgH/colab{ACCOUNT_NO}"  # gudang realtime dashboard
 
 def sh(cmd):
     try:
@@ -49,7 +51,7 @@ def collect():
     dt = sum(b) - sum(a); di = (b[3] + b[4]) - (a[3] + a[4])
     cpu_pct = round(100.0 * (1 - di / dt), 1) if dt else 0.0
     cuda = sh("nvcc --version | grep -o 'release [0-9.]*' | awk '{print $2}'") or "13.0"
-    return {"node": "CLB-NODE", "label": "Google Colab Pro", "ts": int(time.time()),
+    return {"node": f"CLB-{ACCOUNT_NO}", "label": f"Colab {ACCOUNT_NO} · {ACCOUNT_LABEL}", "ts": int(time.time()),
             "tz": "Asia/Jakarta (WIB)",
             "cpu": {"model": "Intel Xeon (Colab)", "cores": os.cpu_count(),
                     "percent": cpu_pct, "per_core": [], "load": load},
@@ -65,7 +67,7 @@ def collect():
 
 while True:
     data = collect()
-    with open("/content/colab.json", "w") as f:
+    with open(f"/content/colab{ACCOUNT_NO}.json", "w") as f:
         json.dump(data, f, indent=1)
     # 1) realtime: POST ke kvdb (yang dibaca dashboard tiap 2 detik)
     try:
@@ -73,16 +75,16 @@ while True:
                                      headers={"Content-Type": "application/json"},
                                      method="POST")
         urllib.request.urlopen(req, timeout=10).read()
-        print("Realtime OK -> kvdb /colab", flush=True)
+        print(f"Realtime OK -> kvdb /colab{ACCOUNT_NO}", flush=True)
     except Exception as e:
         print("POST kvdb gagal:", e, flush=True)
     # 2) cadangan: tmpfiles (jalur pulang terbukti untuk diambil Muse)
-    out = sh("curl -s -F 'file=@/content/colab.json' https://tmpfiles.org/api/v1/upload")
+    out = sh(f"curl -s -F 'file=@/content/colab{ACCOUNT_NO}.json' https://tmpfiles.org/api/v1/upload")
     try:
         url = json.loads(out)["data"]["url"]
-        print("colab.json TERUNGGAH:", url.replace("tmpfiles.org/", "tmpfiles.org/dl/"))
+        print(f"colab{ACCOUNT_NO}.json TERUNGGAH:", url.replace("tmpfiles.org/", "tmpfiles.org/dl/"))
     except Exception:
-        print("Upload tmpfiles gagal, JSON tetap di /content/colab.json:", out[:200])
+        print(f"Upload tmpfiles gagal, JSON tetap di /content/colab{ACCOUNT_NO}.json:", out[:200])
     if not LOOP:
         break
     time.sleep(INTERVAL)

@@ -18,7 +18,7 @@
     <img src="icon.svg" alt="" class="logo">
     <div>
       <h1>Monitor <span class="accent">Muse × Colab × Kaggle</span></h1>
-      <p class="sub">VM Muse · Colab Pro · Kaggle GPU · <span id="clock">--:--:--</span> WIB</p>
+      <p class="sub">VM Muse · 6 Akun Colab · Kaggle GPU · <span id="clock">--:--:--</span> WIB</p>
     </div>
   </div>
   <div class="actions">
@@ -30,14 +30,19 @@
 
 <section class="hero" id="hero">
   <div class="hero-card"><span class="hk">CPU · MUSE VM</span><span class="hv" id="heroMuseCpu">—</span><span class="hs" id="heroMuseRam">RAM —</span></div>
-  <div class="hero-card"><span class="hk">GPU · COLAB T4</span><span class="hv" id="heroColabGpu">—</span><span class="hs" id="heroColabVram">VRAM —</span></div>
+  <div class="hero-card"><span class="hk">GPU · COLAB AKTIF</span><span class="hv" id="heroColabGpu">—</span><span class="hs" id="heroColabVram">VRAM —</span></div>
   <div class="hero-card"><span class="hk">GPU · KAGGLE T4 ×2</span><span class="hv" id="heroKaggleGpu">—</span><span class="hs" id="heroKaggleVram">VRAM —</span></div>
   <div class="hero-card"><span class="hk">MODE DATA</span><span class="hv small" id="heroMode">GitHub</span><span class="hs">Polling tiap 2 detik</span></div>
 </section>
 
 <main id="board">
   <section class="node" id="node-muse"><p class="loading">Memuat data Muse…</p></section>
-  <section class="node" id="node-colab"><p class="loading">Memuat data Colab…</p></section>
+  <section class="node" id="node-colab1"><p class="loading">Memuat data Colab 1…</p></section>
+  <section class="node" id="node-colab2"><p class="loading">Memuat data Colab 2…</p></section>
+  <section class="node" id="node-colab3"><p class="loading">Memuat data Colab 3…</p></section>
+  <section class="node" id="node-colab4"><p class="loading">Memuat data Colab 4…</p></section>
+  <section class="node" id="node-colab5"><p class="loading">Memuat data Colab 5…</p></section>
+  <section class="node" id="node-colab6"><p class="loading">Memuat data Colab 6…</p></section>
   <section class="node" id="node-kaggle"><p class="loading">Memuat data Kaggle…</p></section>
 </main>
 
@@ -48,6 +53,9 @@
   kosong, dashboard jatuh ke data cadangan di repo GitHub. Colab &amp; Kaggle bergerak selama
   sesi notebook-nya menjalankan collector (Kaggle hanya selama sesi render aktif — kuota
   GPU ±30 jam/minggu terbakar selama sesi terbuka).</p>
+  <p><b>6 akun Colab:</b> semua panel tampil bernama, tapi sesi Colab yang hidup membakar
+  kuota compute — jadi hanya akun yang sedang dipakai (render) yang datanya LIVE; akun lain
+  berstatus <b>Dormant</b> (sesi mati, kuota aman) dan menyala otomatis begitu akunnya dipakai.</p>
   <p>Di HP: buka menu browser → <b>Tambahkan ke Layar Utama</b> untuk jadi aplikasi.</p>
 </footer>
 
