@@ -13,7 +13,7 @@ LOOP = True           # True = kirim ulang terus tiap INTERVAL detik (realtime)
 INTERVAL = 10
 ACCOUNT_NO = 1        # <-- GANTI sesuai akun Colab sesi ini (1 = utama, 2-6 = akun cadangan)
 ACCOUNT_LABEL = "Semut Nada Ceria (Pro)" if ACCOUNT_NO == 1 else f"Akun {ACCOUNT_NO}"
-KVDB_COLAB = f"https://kvdb.io/EA86ZxjACymSGSV4ee2kgH/colab{ACCOUNT_NO}"  # gudang realtime dashboard
+RTDB_COLAB = f"https://muse-monitor-7a7af-default-rtdb.asia-southeast1.firebasedatabase.app/colab{ACCOUNT_NO}.json"  # gudang realtime dashboard (Firebase)
 
 def sh(cmd):
     try:
@@ -69,15 +69,15 @@ while True:
     data = collect()
     with open(f"/content/colab{ACCOUNT_NO}.json", "w") as f:
         json.dump(data, f, indent=1)
-    # 1) realtime: POST ke kvdb (yang dibaca dashboard tiap 2 detik)
+    # 1) realtime: PUT ke Firebase RTDB (yang dibaca dashboard tiap 2 detik)
     try:
-        req = urllib.request.Request(KVDB_COLAB, data=json.dumps(data).encode(),
+        req = urllib.request.Request(RTDB_COLAB, data=json.dumps(data).encode(),
                                      headers={"Content-Type": "application/json"},
-                                     method="POST")
+                                     method="PUT")
         urllib.request.urlopen(req, timeout=10).read()
-        print(f"Realtime OK -> kvdb /colab{ACCOUNT_NO}", flush=True)
+        print(f"Realtime OK -> Firebase /colab{ACCOUNT_NO}", flush=True)
     except Exception as e:
-        print("POST kvdb gagal:", e, flush=True)
+        print("PUT Firebase gagal:", e, flush=True)
     # 2) cadangan: tmpfiles (jalur pulang terbukti untuk diambil Muse)
     out = sh(f"curl -s -F 'file=@/content/colab{ACCOUNT_NO}.json' https://tmpfiles.org/api/v1/upload")
     try:

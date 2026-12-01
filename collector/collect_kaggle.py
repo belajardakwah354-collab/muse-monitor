@@ -1,6 +1,6 @@
 # Collector KGL-NODE — jalankan sebagai sel di notebook Kaggle (GPU T4 x2).
 # Mengumpulkan GPU (nvidia-smi, DUA kartu) + CPU/RAM/disk, menulis kaggle.json,
-# lalu POST ke gudang realtime kvdb yang sama dengan node Muse & Colab
+# lalu PUT ke gudang realtime Firebase yang sama dengan node Muse & Colab
 # (kunci /kaggle), jadi dashboard muse-monitor menampilkannya tiap 2 detik.
 #
 # Catatan kuota: sesi GPU Kaggle membakar kuota ±30 jam/minggu selama sesi
@@ -11,7 +11,7 @@ import json, subprocess, time, os, urllib.request
 
 LOOP = False
 INTERVAL = 10
-KVDB_KAGGLE = "https://kvdb.io/EA86ZxjACymSGSV4ee2kgH/kaggle"
+RTDB_KAGGLE = "https://muse-monitor-7a7af-default-rtdb.asia-southeast1.firebasedatabase.app/kaggle.json"
 
 def sh(cmd):
     try:
@@ -66,19 +66,19 @@ def collect():
             "uptime_s": uptime_s,
             "net": {"rx_total_mb": None, "tx_total_mb": None, "rx_kbs": None, "tx_kbs": None},
             "os": "Ubuntu (Kaggle runtime)",
-            "source": "Collector Kaggle — POST kvdb /kaggle dari sesi notebook Kaggle."}
+            "source": "Collector Kaggle — PUT Firebase /kaggle dari sesi notebook Kaggle."}
 
 while True:
     data = collect()
     with open("/kaggle/working/kaggle.json", "w") as f:
         json.dump(data, f, indent=1)
     try:
-        req = urllib.request.Request(KVDB_KAGGLE, data=json.dumps(data).encode(),
-                                     headers={"Content-Type": "application/json"}, method="POST")
+        req = urllib.request.Request(RTDB_KAGGLE, data=json.dumps(data).encode(),
+                                     headers={"Content-Type": "application/json"}, method="PUT")
         urllib.request.urlopen(req, timeout=10).read()
-        print("Realtime OK -> kvdb /kaggle", flush=True)
+        print("Realtime OK -> Firebase /kaggle", flush=True)
     except Exception as e:
-        print("POST kvdb gagal:", e, flush=True)
+        print("PUT Firebase gagal:", e, flush=True)
     if not LOOP:
         break
     time.sleep(INTERVAL)

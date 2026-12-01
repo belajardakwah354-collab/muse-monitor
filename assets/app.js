@@ -1,22 +1,23 @@
-// Monitor Muse x Colab v3 — realtime engine
-// Sumber data berurutan: (1) endpoint live ⚙ bila disetel, (2) kvdb.io —
-// VM Muse & Colab memposting stats ke sana tiap beberapa detik,
-// (3) data/*.json di repo sebagai cadangan. Polling 2 detik.
+// Monitor Muse x Colab v6 — realtime engine
+// Sumber data berurutan: (1) endpoint live ⚙ bila disetel, (2) Firebase
+// Realtime Database — VM Muse, Colab & Kaggle memposting stats ke sana
+// tiap beberapa detik, (3) data/*.json di repo sebagai cadangan.
+// Polling 2 detik.
 const POLL_MS = 2000;
-const REALTIME = "https://kvdb.io/EA86ZxjACymSGSV4ee2kgH";
+const REALTIME = "https://muse-monitor-7a7af-default-rtdb.asia-southeast1.firebasedatabase.app";
 const qs = new URLSearchParams(location.search);
 let liveApi = qs.get("api") || localStorage.getItem("liveApi") || "";
 if (qs.get("api")) localStorage.setItem("liveApi", liveApi);
 
 const NODES = [
-  { key: "muse", file: "data/muse.json", api: "/api/muse", rt: REALTIME + "/muse", el: "node-muse", name: 'Muse <span class="cyan">VM</span>', id: "MUSE-NODE" },
-  { key: "colab1", file: "data/colab1.json", api: "/api/colab1", rt: REALTIME + "/colab1", el: "node-colab1", name: 'Colab 1 <span class="cyan">Utama · Pro</span>', id: "CLB-1" },
-  { key: "colab2", file: "data/colab2.json", api: "/api/colab2", rt: REALTIME + "/colab2", el: "node-colab2", name: 'Colab 2 <span class="cyan">Akun 2</span>', id: "CLB-2" },
-  { key: "colab3", file: "data/colab3.json", api: "/api/colab3", rt: REALTIME + "/colab3", el: "node-colab3", name: 'Colab 3 <span class="cyan">Akun 3</span>', id: "CLB-3" },
-  { key: "colab4", file: "data/colab4.json", api: "/api/colab4", rt: REALTIME + "/colab4", el: "node-colab4", name: 'Colab 4 <span class="cyan">Akun 4</span>', id: "CLB-4" },
-  { key: "colab5", file: "data/colab5.json", api: "/api/colab5", rt: REALTIME + "/colab5", el: "node-colab5", name: 'Colab 5 <span class="cyan">Akun 5</span>', id: "CLB-5" },
-  { key: "colab6", file: "data/colab6.json", api: "/api/colab6", rt: REALTIME + "/colab6", el: "node-colab6", name: 'Colab 6 <span class="cyan">Akun 6</span>', id: "CLB-6" },
-  { key: "kaggle", file: "data/kaggle.json", api: "/api/kaggle", rt: REALTIME + "/kaggle", el: "node-kaggle", name: 'Kaggle <span class="cyan">T4 ×2</span>', id: "KGL-NODE" },
+  { key: "muse", file: "data/muse.json", api: "/api/muse", rt: REALTIME + "/muse.json", el: "node-muse", name: 'Muse <span class="cyan">VM</span>', id: "MUSE-NODE" },
+  { key: "colab1", file: "data/colab1.json", api: "/api/colab1", rt: REALTIME + "/colab1.json", el: "node-colab1", name: 'Colab 1 <span class="cyan">Utama · Pro</span>', id: "CLB-1" },
+  { key: "colab2", file: "data/colab2.json", api: "/api/colab2", rt: REALTIME + "/colab2.json", el: "node-colab2", name: 'Colab 2 <span class="cyan">Akun 2</span>', id: "CLB-2" },
+  { key: "colab3", file: "data/colab3.json", api: "/api/colab3", rt: REALTIME + "/colab3.json", el: "node-colab3", name: 'Colab 3 <span class="cyan">Akun 3</span>', id: "CLB-3" },
+  { key: "colab4", file: "data/colab4.json", api: "/api/colab4", rt: REALTIME + "/colab4.json", el: "node-colab4", name: 'Colab 4 <span class="cyan">Akun 4</span>', id: "CLB-4" },
+  { key: "colab5", file: "data/colab5.json", api: "/api/colab5", rt: REALTIME + "/colab5.json", el: "node-colab5", name: 'Colab 5 <span class="cyan">Akun 5</span>', id: "CLB-5" },
+  { key: "colab6", file: "data/colab6.json", api: "/api/colab6", rt: REALTIME + "/colab6.json", el: "node-colab6", name: 'Colab 6 <span class="cyan">Akun 6</span>', id: "CLB-6" },
+  { key: "kaggle", file: "data/kaggle.json", api: "/api/kaggle", rt: REALTIME + "/kaggle.json", el: "node-kaggle", name: 'Kaggle <span class="cyan">T4 ×2</span>', id: "KGL-NODE" },
 ];
 const hist = {};
 NODES.forEach(n => { hist[n.key + "Cpu"] = []; hist[n.key + "Net"] = []; });
