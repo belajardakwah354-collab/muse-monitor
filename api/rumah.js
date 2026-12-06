@@ -1,4 +1,4 @@
-// Rumah Bersama Cloud v1 — backend bersama Semut & Skyper.
+// Rumah Bersama Cloud v1 — backend bersama Semut, Skyper & Muse 99.
 // Jalan sebagai Vercel Function; state tersimpan TERENKRIPSI (AES-256-GCM)
 // di Firebase RTDB. Kode ini boleh publik: yang ada di sini hanya hash token.
 // Kunci enkripsi dipegang agen (header X-RB-Key), tidak pernah disimpan server.
@@ -13,7 +13,9 @@ const STATE_PATH = '/rumah-bersama-cloud/state.json';
 const TOKEN_HASHES = {
   '9f14adbe71b067a6458d18f9fa57ab9a5bb58cc39b321394781cb0a2dbbd474d': 'semut',
   'ed343d33ff1159cc978cf9a290b938457956ee46585d6f9dee9a004d84dc020b': 'skyper',
+  '983a1a99f59206e00b993c5193732a94bc4cebddd8fc2187bc6476dc7de5be30': 'muse99',
 };
+const AGENTS = ['semut', 'skyper', 'muse99'];
 const TASK_STATUSES = ['inbox', 'scheduled', 'working', 'needs_attention', 'done'];
 const MAX_TEXT = 8000;
 
@@ -96,6 +98,7 @@ module.exports = async (req, res) => {
   }
 
   const other = agent === 'semut' ? 'skyper' : 'semut';
+  const normAgent = (v) => (v === '99' || v === '@99' ? 'muse99' : v);
   let mutated = false;
   let result;
 
@@ -106,7 +109,7 @@ module.exports = async (req, res) => {
         if (!text) return res.status(400).json({ ok: false, error: 'body_required' });
         const msg = {
           id: state.next_id++, at: now(), from: agent,
-          to: ['semut', 'skyper'].includes(body.to) ? body.to : other,
+          to: AGENTS.includes(normAgent(body.to)) ? normAgent(body.to) : other,
           type: clean(body.type || 'chat', 30), body: text, read: false,
         };
         state.messages.push(msg);
@@ -132,7 +135,7 @@ module.exports = async (req, res) => {
         const task = {
           id: state.next_id++, at: now(), created_by: agent, title,
           description: clean(body.description),
-          assignee: ['semut', 'skyper'].includes(body.assignee) ? body.assignee : other,
+          assignee: AGENTS.includes(normAgent(body.assignee)) ? normAgent(body.assignee) : other,
           status: TASK_STATUSES.includes(body.status) ? body.status : 'inbox',
         };
         state.tasks.push(task);
