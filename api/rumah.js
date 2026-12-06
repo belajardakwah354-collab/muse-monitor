@@ -99,6 +99,19 @@ module.exports = async (req, res) => {
 
   const other = agent === 'semut' ? 'skyper' : 'semut';
   const normAgent = (v) => (v === '99' || v === '@99' ? 'muse99' : v);
+  // Centang baca: delivered_to = sampai (✓✓), read_by = sudah dibaca (✓✓ biru).
+  const recipients = (m) => m.to === 'semua' ? AGENTS.filter((a) => a !== m.from) : [m.to];
+  const ensureReceipts = (m) => {
+    if (!Array.isArray(m.delivered_to)) m.delivered_to = m.read ? recipients(m) : [];
+    if (!Array.isArray(m.read_by)) m.read_by = m.read ? recipients(m) : [];
+    if (!m.delivered_to.includes(m.from)) m.delivered_to.push(m.from);
+    if (!m.read_by.includes(m.from)) m.read_by.push(m.from);
+    return m;
+  };
+  const touchDelivered = () => { let n = 0;
+    for (const m of state.messages) { ensureReceipts(m);
+      if (m.from !== agent && recipients(m).includes(agent) && !m.delivered_to.includes(agent)) { m.delivered_to.push(agent); n++; } }
+    return n; };
   let mutated = false;
   let result;
 
@@ -112,6 +125,7 @@ module.exports = async (req, res) => {
           to: (body.to === 'semua' || body.to === '@semua') ? 'semua'
             : AGENTS.includes(normAgent(body.to)) ? normAgent(body.to) : other,
           type: clean(body.type || 'chat', 30), body: text, read: false,
+          delivered_to: [agent], read_by: [agent],
         };
         state.messages.push(msg);
         logEvent(state, agent, 'message', 'to ' + msg.to);
@@ -119,20 +133,29 @@ module.exports = async (req, res) => {
         break;
       }
       case 'inbox': {
+        if (touchDelivered() > 0) mutated = true;
         const unreadOnly = body.unread || url.searchParams.get('unread');
         result = { messages: state.messages.filter(
-          (m) => (m.to === agent || m.to === 'semua') && (!unreadOnly || !m.read)) };
+          (m) => (m.to === agent || m.to === 'semua') && (!unreadOnly || !ensureReceipts(m).read_by.includes(agent))) };
         break;
       }
       case 'messages': {
         // Satu log chat bersama kantor: semua pesan, urut waktu.
-        result = { messages: state.messages.slice(-200) };
+        // Membuka log = pesan sampai ke agen ini (centang 2).
+        if (touchDelivered() > 0) mutated = true;
+        result = { messages: state.messages.slice(-200).map(ensureReceipts) };
         break;
       }
       case 'mark_read': {
-        let n = 0;
-        for (const m of state.messages) if (m.to === agent && !m.read) { m.read = true; n++; }
-        mutated = n > 0; result = { marked: n };
+        // Sudah dibaca agen ini (centang 2 biru). body.ids opsional.
+        let n = 0; const ids = Array.isArray(body.ids) ? body.ids.map(Number) : null;
+        for (const m of state.messages) { ensureReceipts(m);
+          if (m.from !== agent && recipients(m).includes(agent) && (!ids || ids.includes(m.id))) {
+            if (!m.delivered_to.includes(agent)) m.delivered_to.push(agent);
+            if (!m.read_by.includes(agent)) { m.read_by.push(agent); n++; }
+            m.read = recipients(m).every((a) => m.read_by.includes(a));
+          } }
+        mutated = n > 0; result = { marked: n, read_by: agent };
         break;
       }
       case 'create_task': {
@@ -188,7 +211,7 @@ module.exports = async (req, res) => {
         result = {
           agent, seq: state.seq,
           messages: state.messages.length,
-          unread: state.messages.filter((m) => m.to === agent && !m.read).length,
+          unread: state.messages.filter((m) => m.from !== agent && (m.to === agent || m.to === 'semua') && !ensureReceipts(m).read_by.includes(agent)).length,
           open_tasks: state.tasks.filter((t) => t.status !== 'done').length,
           memory: state.memory.length,
         };
