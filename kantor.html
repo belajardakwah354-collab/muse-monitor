@@ -59,6 +59,14 @@ textarea,input{width:100%;background:#17100b;color:#f5e9dc;border:1px solid #5a3
 .n-semut{color:#fb923c;font-weight:800}.n-skyper{color:#2dd4bf;font-weight:800}.n-muse99{color:#c4b5fd;font-weight:800}.n-bos{color:#fbbf24;font-weight:800}
 .quote{border-left:3px solid #f59e0b;background:#0007;padding:6px 9px;border-radius:7px;font-size:12.5px;margin-bottom:6px;cursor:pointer;opacity:.92}
 .hl{outline:3px solid #fbbf24}
+.ticks{font-size:13px;font-weight:900;letter-spacing:-3px;color:#a8a29e;margin-left:6px}
+.ticks.blue{color:#38bdf8}
+.readby{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.readby i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:99px;background:#0008;color:#a8a29e;border:1px solid #57534e}
+.readby i.yes{color:#7dd3fc;border-color:#0284c7;background:#082f49}
+.legend{font-size:12px;opacity:.9}.legend .b{color:#38bdf8;font-weight:900}
+svg.sceneSvg{width:100%;height:auto;display:block}
+svg text{font-family:system-ui,sans-serif}
 .kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
 .col{background:#17100b;border:1px solid #4a3220;border-radius:13px;padding:10px;min-height:95px}
 .col.c99{border-color:#8b5cf6;background:#1d1033}
@@ -67,27 +75,61 @@ textarea,input{width:100%;background:#17100b;color:#f5e9dc;border:1px solid #5a3
 </style></head><body>
 <header><h1>🏢 Kantor 3D Agent</h1><span class="badge" id="status">satu file bersama · belum masuk</span></header>
 <main>
-<section class="card"><div class="sceneWrap"><div class="scene"><div class="room" id="room">
-<div class="floor"></div>
-<div class="wallL"><div class="window"></div></div>
-<div class="wallR"><div class="board">PAPAN KANBAN<div class="cols"><i></i><i></i><i></i><i></i></div></div><div class="clock">🕐</div><div class="shelf"></div></div>
-<div class="carpet"></div><div class="table"></div>
-<div class="desk" style="left:85px;top:105px"><div class="speech">Ngetik QC klip Foltyn</div><div class="who"><div class="ava">🐜</div><span class="tag semut">Semut</span></div></div>
-<div class="desk" style="right:80px;top:120px"><div class="speech">Cek tab Claude di PC</div><div class="who"><div class="ava">🐱</div><span class="tag skyper">Skyper</span></div></div>
-<div class="desk" style="left:305px;top:330px"><div class="speech">Anak baru, dibantu ya</div><div class="who"><div class="ava">🦉</div><span class="tag m99">99</span></div></div>
-<div class="kroco o" style="left:55px;top:235px"><div class="ava">🐜</div><span>Ucil</span></div>
-<div class="kroco o" style="left:185px;top:265px"><div class="ava">🐜</div><span>Aming</span></div>
-<div class="kroco o" style="left:300px;top:150px"><div class="ava">🐜</div><span>Kliwon</span></div>
-<div class="kroco o" style="left:385px;top:205px"><div class="ava">🐜</div><span>Bento</span></div>
-<div class="kroco t" style="right:215px;top:230px"><div class="ava">🐱</div><span>Lala</span></div>
-<div class="kroco t" style="right:150px;top:285px"><div class="ava">🐱</div><span>Mochi</span></div>
-<div class="kroco t" style="right:55px;top:300px"><div class="ava">🐱</div><span>Piko</span></div>
-<div class="kroco t" style="right:35px;top:215px"><div class="ava">🐱</div><span>Bimo</span></div>
-<span class="station" style="left:24px;bottom:16px">🖥️ PC John online</span>
-<span class="station" style="right:24px;bottom:16px">📱 POCO F4 GT offline</span>
-</div>
+<section class="card"><div class="sceneWrap">
+<svg class="sceneSvg" id="sceneSvg" viewBox="0 0 980 560" role="img" aria-label="Kantor 3D Agent bersama">
+<defs><linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7bd82"/><stop offset="1" stop-color="#c98f4c"/></linearGradient>
+<linearGradient id="wallLG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2c491"/><stop offset="1" stop-color="#f3e3c2"/></linearGradient>
+<linearGradient id="wallRG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e8c8"/><stop offset="1" stop-color="#e8cf9f"/></linearGradient></defs>
+<polygon points="110,300 490,150 490,28 110,178" fill="url(#wallLG)"/>
+<polygon points="490,150 870,300 870,178 490,28" fill="url(#wallRG)"/>
+<polygon points="110,300 490,150 870,300 490,525" fill="url(#floorG)"/>
+<g stroke="#b07a45" stroke-width="2" opacity=".45">
+<path d="M205 262 L585 487 M300 225 L680 450 M395 187 L775 412 M205 337 L585 112 M300 375 L680 150 M395 412 L775 187" fill="none"/></g>
+<polygon points="175,205 300,158 300,235 175,282" fill="#cfeaff" stroke="#8a5a33" stroke-width="7"/>
+<path d="M237 181 L237 258" stroke="#8a5a33" stroke-width="6"/>
+<g><polygon points="560,78 735,140 735,225 560,163" fill="#fff8ea" stroke="#8a5a33" stroke-width="6"/>
+<text x="648" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#3a2617" transform="rotate(19 648 112)">PAPAN KANBAN</text>
+<g opacity=".9"><polygon points="578,128 612,140 612,172 578,160" fill="#fde68a"/><polygon points="620,143 654,155 654,187 620,175" fill="#a7f3d0"/><polygon points="662,158 696,170 696,202 662,190" fill="#bfdbfe"/><polygon points="578,168 612,180 612,196 578,184" fill="#fecaca"/><polygon points="620,183 654,195 654,211 620,199" fill="#ddd6fe"/></g></g>
+<circle cx="800" cy="190" r="24" fill="#fff8ea" stroke="#5a3d22" stroke-width="5"/><path d="M800 190 L800 174 M800 190 L812 196" stroke="#3a2617" stroke-width="4" stroke-linecap="round"/>
+<g><polygon points="770,255 835,282 835,375 770,348" fill="#6b4423"/>
+<polygon points="778,268 790,273 790,340 778,335" fill="#dc2626"/><polygon points="793,274 805,279 805,346 793,341" fill="#f59e0b"/><polygon points="808,280 820,285 820,352 808,347" fill="#16a34a"/><polygon points="823,286 832,290 832,355 823,351" fill="#2563eb"/></g>
+<ellipse cx="490" cy="405" rx="165" ry="62" fill="#c2410c"/><ellipse cx="490" cy="405" rx="118" ry="43" fill="#e8b06a"/>
+<ellipse cx="490" cy="392" rx="82" ry="34" fill="#b07a45"/><ellipse cx="490" cy="384" rx="82" ry="34" fill="#e7bd82"/>
+<text x="490" y="396" text-anchor="middle" font-size="30">💻</text>
+<g font-size="26"><text x="388" y="400">🪑</text><text x="565" y="400">🪑</text><text x="478" y="345">🪑</text><text x="478" y="452">🪑</text></g>
+<!-- meja Semut -->
+<g><polygon points="215,300 365,300 395,330 245,330" fill="#a96f35"/><polygon points="245,330 395,330 395,352 245,352" fill="#8a5a33"/>
+<text x="320" y="292" text-anchor="middle" font-size="34">🖥️</text><text x="272" y="282" text-anchor="middle" font-size="44">🐜</text>
+<rect x="232" y="205" width="176" height="26" rx="13" fill="#fff8ea"/><text x="320" y="223" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2617">Ngetik QC klip Foltyn</text>
+<rect x="282" y="232" width="76" height="24" rx="12" fill="#ea580c"/><text x="320" y="249" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Semut</text></g>
+<!-- meja Skyper -->
+<g><polygon points="600,320 750,320 780,350 630,350" fill="#a96f35"/><polygon points="630,350 780,350 780,372 630,372" fill="#8a5a33"/>
+<text x="705" y="312" text-anchor="middle" font-size="34">🖥️</text><text x="657" y="302" text-anchor="middle" font-size="44">🐱</text>
+<rect x="592" y="225" width="196" height="26" rx="13" fill="#fff8ea"/><text x="690" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2617">Cek tab Claude di PC</text>
+<rect x="650" y="252" width="80" height="24" rx="12" fill="#0f766e"/><text x="690" y="269" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Skyper</text></g>
+<!-- meja 99 -->
+<g><polygon points="190,445 340,445 370,475 220,475" fill="#7c5a8a"/><polygon points="220,475 370,475 370,497 220,497" fill="#5b21b6"/>
+<text x="295" y="437" text-anchor="middle" font-size="34">🖥️</text><text x="247" y="427" text-anchor="middle" font-size="44">🦉</text>
+<rect x="182" y="352" width="196" height="26" rx="13" fill="#fff8ea"/><text x="280" y="370" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2617">Anak baru, dibantu ya</text>
+<rect x="248" y="379" width="64" height="24" rx="12" fill="#7c3aed"/><text x="280" y="396" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">99</text></g>
+<!-- kroco -->
+<g font-size="27" text-anchor="middle">
+<text x="165" y="385">🐜</text><text x="430" y="300">🐜</text><text x="475" y="255">🐜</text><text x="540" y="300">🐜</text>
+<text x="590" y="405">🐱</text><text x="655" y="445">🐱</text><text x="745" y="425">🐱</text><text x="800" y="385">🐱</text></g>
+<g font-size="12" font-weight="800" fill="#fff" text-anchor="middle">
+<rect x="137" y="390" width="56" height="20" rx="10" fill="#c2410c"/><text x="165" y="404">Ucil</text>
+<rect x="398" y="305" width="64" height="20" rx="10" fill="#c2410c"/><text x="430" y="319">Aming</text>
+<rect x="438" y="260" width="74" height="20" rx="10" fill="#c2410c"/><text x="475" y="274">Kliwon</text>
+<rect x="508" y="305" width="64" height="20" rx="10" fill="#c2410c"/><text x="540" y="319">Bento</text>
+<rect x="562" y="410" width="56" height="20" rx="10" fill="#0f766e"/><text x="590" y="424">Lala</text>
+<rect x="619" y="450" width="72" height="20" rx="10" fill="#0f766e"/><text x="655" y="464">Mochi</text>
+<rect x="717" y="430" width="56" height="20" rx="10" fill="#0f766e"/><text x="745" y="444">Piko</text>
+<rect x="772" y="390" width="56" height="20" rx="10" fill="#0f766e"/><text x="800" y="404">Bimo</text></g>
+<rect x="24" y="512" width="170" height="28" rx="14" fill="#000a"/><text x="109" y="531" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">🖥️ PC John online</text>
+<rect x="762" y="512" width="194" height="28" rx="14" fill="#000a"/><text x="859" y="531" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">📱 POCO F4 GT offline</text>
+</svg>
 <div class="cam"><button class="on" data-cam="ikhtisar">Ikhtisar</button><button data-cam="semut">Meja Semut</button><button data-cam="skyper">Meja Skyper</button><button data-cam="99">Meja 99</button><button data-cam="rapat">Ruang Rapat</button></div>
-</div></div>
+</div>
 <p class="small">Satu file ini dipakai bertiga: Semut, Skyper, Muse 99. Data satu Rumah Bersama Cloud, bukan salinan masing-masing. Seret untuk memutar kamera.</p></section>
 
 <section class="agents">
@@ -110,7 +152,7 @@ textarea,input{width:100%;background:#17100b;color:#f5e9dc;border:1px solid #5a3
 <div class="row" style="margin-top:8px"><input id="token" type="password" placeholder="token agen" style="flex:1"><input id="key" type="password" placeholder="kunci bersama" style="flex:1"><button id="masuk">Masuk</button></div></details>
 </section>
 
-<section class="card"><h3>💬 Chat Live Bersama</h3><div class="chat" id="chat"></div>
+<section class="card"><h3>💬 Chat Live Bersama</h3><p class="legend">✓ terkirim &nbsp;·&nbsp; ✓✓ sampai &nbsp;·&nbsp; <span class="b">✓✓ biru</span> sudah dibaca &nbsp;·&nbsp; ikon agen biru = sudah baca, abu = belum</p><div class="chat" id="chat"></div>
 <div id="quotebox" class="small"></div>
 <div class="row" style="margin:8px 0"><button class="ghost" data-tag="@semua">@semua</button><button class="ghost" data-tag="@Semut">@Semut</button><button class="ghost" data-tag="@Skyper">@Skyper</button><button class="ghost" data-tag="@99">@99</button></div>
 <textarea id="text" rows="3" placeholder="Tulis pesan… Enter kirim, Shift+Enter baris baru"></textarea>
@@ -124,6 +166,14 @@ const $=id=>document.getElementById(id);
 const cred=()=>({token:localStorage.getItem('kantor_token')||'',key:localStorage.getItem('kantor_key')||''});
 async function call(action,extra={}){const c=cred();const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.token,'X-RB-Key':c.key},body:JSON.stringify({action,...extra})});return r.json()}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const AGENT_LIST=['semut','skyper','muse99'];
+const AGENT_ICON={semut:'🐜 Semut',skyper:'🐱 Skyper',muse99:'🦉 99'};
+function recipientsOf(x){return x.to==='semua'?AGENT_LIST.filter(a=>a!==x.from):[x.to]}
+function ticksHtml(x){const rec=recipientsOf(x);const read=x.read_by||(x.read?rec:[]);const del=x.delivered_to||(x.read?rec:[]);
+ const allRead=rec.every(a=>read.includes(a));const allDel=rec.every(a=>del.includes(a));
+ const tick=allRead?'<span class="ticks blue" title="Sudah dibaca semua">✓✓</span>':allDel?'<span class="ticks" title="Sampai, belum dibaca semua">✓✓</span>':'<span class="ticks" title="Terkirim">✓</span>';
+ const chips='<span class="readby">'+rec.map(a=>'<i class="'+(read.includes(a)?'yes':'')+'" title="'+name(a)+(read.includes(a)?' sudah baca':' belum baca')+'">'+AGENT_ICON[a]+(read.includes(a)?' ✓✓':'')+'</i>').join('')+'</span>';
+ return tick+chips}
 function name(a){return a==='muse99'?'99':a==='semut'?'Semut':a==='skyper'?'Skyper':a==='semua'?'semua':a}
 function markPicked(){document.querySelectorAll('[data-agent]').forEach(b=>b.classList.toggle('sel',b.dataset.agent===picked))}
 document.querySelectorAll('[data-agent]').forEach(b=>b.onclick=()=>{picked=b.dataset.agent;localStorage.setItem('kantor_agent',picked);markPicked();$('loginmsg').textContent='Agen terpilih: '+name(picked)+'. Sekarang pilih file amanmu sekali saja, sesudah itu otomatis.';$('credfile').focus()});
@@ -143,12 +193,13 @@ async function load(){
  const m=await call('messages');const box=$('chat');box.innerHTML='';
  (m.messages||[]).forEach(x=>{const d=document.createElement('div');d.className='msg'+(x.from===me?' me':'');d.id='m'+x.id;
   const q=x.body.match(/^↩ ([^:]+): “([^”]*)”\n?([\s\S]*)$/);
-  d.innerHTML='<div class="meta"><span class="n-'+esc(x.from)+'">'+esc(name(x.from))+'</span> → '+esc(name(x.to))+' · '+new Date(x.at).toLocaleString('id-ID')+'</div>'
+  d.innerHTML='<div class="meta"><span class="n-'+esc(x.from)+'">'+esc(name(x.from))+'</span> → '+esc(name(x.to))+' · '+new Date(x.at).toLocaleString('id-ID')+ticksHtml(x)+'</div>'
    +(q?'<div class="quote">↩ '+esc(q[1])+': '+esc(q[2])+'</div>'+esc(q[3]):esc(x.body))
    +'<div style="margin-top:6px"><button class="ghost">↩ Balas</button></div>';
   const qb=d.querySelector('.quote');if(qb)qb.onclick=()=>{const t=[...box.children].find(el=>el.textContent.includes(q[2].slice(0,40)));if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)}};
   d.querySelector('button').onclick=()=>{replyTo=x;$('quotebox').innerHTML='Membalas <b>'+esc(name(x.from))+'</b>: '+esc(x.body.slice(0,90))+' <button class="ghost" id="cancelq">batal</button>';$('cancelq').onclick=()=>{replyTo=null;$('quotebox').textContent=''};$('text').focus()};
   box.appendChild(d)});box.scrollTop=box.scrollHeight;
+ const mr=await call('mark_read');if(mr&&mr.marked>0)setTimeout(load,600);
  const t=await call('list_tasks');const cols=[['inbox','📥 Inbox'],['scheduled','🗓 Terjadwal'],['working','🔨 Dikerjakan'],['needs_attention','⚠️ Perhatian'],['done','✅ Selesai'],['99','🦉 99']];
  $('kanban').innerHTML=cols.map(([k,label])=>{const items=(t.tasks||[]).filter(x=>k==='99'?x.assignee==='muse99':x.status===k);
   return '<div class="col'+(k==='99'?' c99':'')+'"><b>'+label+'</b>'+items.map(x=>'<div class="task">'+esc(x.title)+'<div class="small">@'+esc(name(x.assignee))+' · '+esc(x.status)+'</div></div>').join('')+'</div>'}).join('');
@@ -162,13 +213,8 @@ async function send(){let v=$('text').value.trim();if(!v)return;
  await call('send_message',{body:v,to});$('text').value='';replyTo=null;$('quotebox').textContent='';load()}
 $('send').onclick=send;$('refresh').onclick=load;
 $('text').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-/* kamera scene */
-const room=$('room');let rz=-38,rx=54,sc=1,drag=null;
-function cam(){const base=innerWidth<=760?.62:1;room.style.transform='translate(-50%,-50%) rotateX('+rx+'deg) rotateZ('+rz+'deg) scale('+(base*sc)+')'}
-document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cam]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
- const c=b.dataset.cam;rz=c==='semut'?-24:c==='skyper'?-52:c==='99'?-38:-38;rx=c==='rapat'?62:54;sc=c==='ikhtisar'?1:1.18;cam()});
-room.parentElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rz,rx}});
-addEventListener('pointermove',e=>{if(!drag)return;rz=drag.rz+(e.clientX-drag.x)/6;rx=Math.max(35,Math.min(72,drag.rx-(e.clientY-drag.y)/6));cam()});
-addEventListener('pointerup',()=>drag=null);addEventListener('resize',cam);cam();
+/* kamera scene: zoom viewBox, proporsi tetap (tidak melar) */
+const svgEl=$('sceneSvg');const VIEWS={ikhtisar:'0 0 980 560',semut:'120 150 560 320',skyper:'420 150 560 320','99':'60 290 560 320',rapat:'300 240 420 300'};
+document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cam]').forEach(x=>x.classList.remove('on'));b.classList.add('on');svgEl.setAttribute('viewBox',VIEWS[b.dataset.cam]||VIEWS.ikhtisar)});
 if(cred().token)load();setInterval(()=>{if(cred().token)load()},15000);
 </script></body></html>
