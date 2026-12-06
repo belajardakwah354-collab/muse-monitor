@@ -3,7 +3,7 @@
 <title>Kantor 3D Agent — Satu File Bersama</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#17100b;color:#f5e9dc}
-header{padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#21150d;border-bottom:1px solid #4a3220;position:sticky;top:0;z-index:5}
+header{padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#21150d;border-bottom:1px solid #4a3220;position:sticky;top:0;z-index:20}
 h1{font-size:20px;margin:0}.badge{background:#14532d;color:#bbf7d0;padding:5px 11px;border-radius:99px;font-size:12px;white-space:nowrap}
 main{max-width:1220px;margin:auto;padding:14px;display:grid;gap:14px}
 .card{background:#241710;border:1px solid #4a3220;border-radius:18px;padding:14px;box-shadow:0 10px 30px #0006}
@@ -15,43 +15,24 @@ button.agent.semut{background:#7c2d12;border:2px solid #ea580c}button.agent.skyp
 button.agent.sel{outline:3px solid #fbbf24;outline-offset:2px}
 textarea,input{width:100%;background:#17100b;color:#f5e9dc;border:1px solid #5a3d22;border-radius:11px;padding:11px;font:inherit}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-/* ===== SCENE 3D ISOMETRIK seperti Kantor 3D Agent ===== */
-.sceneWrap{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#3a2617,#1c1109 70%);padding:10px 6px 4px}
-.scene{position:relative;height:520px;max-width:980px;margin:auto;perspective:1100px}
-.room{position:absolute;left:50%;top:46%;width:760px;height:430px;transform:translate(-50%,-50%) rotateX(54deg) rotateZ(-38deg);transform-style:preserve-3d}
-.floor{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#d9a05f 0 62px,#c98f4c 62px 64px),repeating-linear-gradient(0deg,#0000 0 62px,#0002 62px 64px);border-radius:6px;box-shadow:26px 30px 50px #000a}
-.wallL{position:absolute;left:0;top:0;width:100%;height:230px;transform-origin:top;transform:rotateX(-90deg);background:linear-gradient(#f3e3c2,#e2c491)}
-.wallR{position:absolute;right:0;top:0;width:230px;height:100%;transform-origin:right;transform:rotateY(90deg);background:linear-gradient(90deg,#e8cf9f,#f6e8c8)}
-.window{position:absolute;left:70px;top:38px;width:150px;height:105px;background:linear-gradient(#bfe3ff,#eaf7ff);border:7px solid #8a5a33;border-radius:4px;box-shadow:inset 0 0 0 3px #fff8}
-.window:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;background:#8a5a33}
-.board{position:absolute;right:55px;top:26px;width:250px;background:#fff8ea;color:#3a2617;border:6px solid #8a5a33;border-radius:6px;padding:8px;font-size:11px;font-weight:800}
-.board .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:5px}
-.board i{display:block;height:34px;border-radius:3px;background:#fde68a}.board i:nth-child(2){background:#a7f3d0}.board i:nth-child(3){background:#bfdbfe}.board i:nth-child(4){background:#ddd6fe}
-.clock{position:absolute;right:18px;top:150px;width:42px;height:42px;border-radius:50%;background:#fff8ea;border:4px solid #5a3d22;color:#3a2617;display:grid;place-items:center;font-size:15px}
-.shelf{position:absolute;right:26px;top:205px;width:74px;height:96px;background:linear-gradient(90deg,#dc2626 0 14%,#f59e0b 14% 28%,#16a34a 28% 42%,#2563eb 42% 56%,#9333ea 56% 70%,#db2777 70% 84%,#0d9488 84%);border:6px solid #6b4423;border-radius:3px}
-.carpet{position:absolute;left:255px;top:205px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,#e8b06a 0 38%,#c2410c 39% 62%,#9a3412 63%)}
-.table{position:absolute;left:315px;top:262px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#e7bd82,#b07a45 70%);box-shadow:0 16px 22px #0007}
-.table:after{content:"💻";position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
-.desk{position:absolute;width:150px;height:64px;background:linear-gradient(#c98f4c,#a96f35);border-radius:8px;box-shadow:0 18px 20px #0008;transform:translateZ(34px)}
-.desk:before{content:"🖥️";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 6px 5px #0007)}
-.who{position:absolute;left:50%;top:-86px;transform:translateX(-50%);text-align:center;filter:drop-shadow(0 8px 7px #0009)}
-.who .ava{font-size:46px;line-height:1;animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800;color:#fff;margin-top:2px}
-.tag.semut{background:#ea580c}.tag.skyper{background:#0f766e}.tag.m99{background:#7c3aed}
-.speech{position:absolute;left:50%;top:-128px;transform:translateX(-50%);background:#fff8ea;color:#3a2617;font-size:11px;font-weight:700;padding:4px 9px;border-radius:9px;white-space:nowrap;box-shadow:0 5px 12px #0007}
-.kroco{position:absolute;text-align:center;transform:translateZ(20px)}
-.kroco .ava{font-size:27px;filter:drop-shadow(0 5px 4px #0008)}
-.kroco span{display:block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:99px;color:#fff}
-.kroco.o span{background:#c2410c}.kroco.t span{background:#0f766e}
-.station{position:absolute;font-size:11px;font-weight:800;background:#000a;padding:4px 10px;border-radius:99px;transform:translateZ(24px)}
-.cam{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.cam button{background:#f5e9dc;color:#3a2617;padding:8px 16px;border-radius:99px}
+/* ===== SCENE THREE.JS ===== */
+.sceneWrap{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#3a2617,#1c1109 75%)}
+#gl{position:relative;height:560px;cursor:grab;touch-action:none}
+#gl:active{cursor:grabbing}#gl canvas{display:block}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;transform:translate(-50%,-100%);text-align:center;white-space:nowrap;will-change:left,top}
+.lbl .speech{display:block;background:#fff8ea;color:#3a2617;font-size:12px;font-weight:700;padding:4px 10px;border-radius:9px;box-shadow:0 5px 12px #0008;margin-bottom:3px}
+.lbl .tag{display:inline-block;padding:2px 11px;border-radius:99px;font-size:12.5px;font-weight:800;color:#fff;box-shadow:0 4px 10px #0008}
+.tag.semut{background:#ea580c}.tag.skyper{background:#0f766e}.tag.m99{background:#7c3aed}.tag.kroco-o{background:#c2410c;font-size:11px}.tag.kroco-t{background:#0f766e;font-size:11px}
+.station{position:absolute;bottom:58px;font-size:11.5px;font-weight:800;background:#000b;padding:5px 11px;border-radius:99px;z-index:3}
+.station.l{left:12px}.station.r{right:12px}
+.cam{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;z-index:3;padding:0 8px}
+.cam button{background:#f5e9dc;color:#3a2617;padding:8px 16px;border-radius:99px;box-shadow:0 6px 14px #0007}
 .cam button.on{background:#ea580c;color:#fff}
+.glerr{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
 .agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .agentCard{border-radius:15px;padding:14px;border:1px solid #5a3d22;background:#2b1a0e}
 .agentCard b{font-size:17px}.aktif{float:right;background:#3f2a12;color:#fbbf24;font-size:11px;padding:3px 9px;border-radius:99px;font-weight:800}
-/* chat gelap thread */
 .chat{display:flex;flex-direction:column;gap:9px;max-height:480px;overflow:auto;padding:4px}
 .msg{max-width:84%;padding:10px 13px;border-radius:15px;background:#2e1c0f;border:1px solid #5a3d22;white-space:pre-wrap;word-break:break-word;line-height:1.45}
 .msg.me{align-self:flex-end;background:#44260d;border-color:#9a5a24}
@@ -61,89 +42,39 @@ textarea,input{width:100%;background:#17100b;color:#f5e9dc;border:1px solid #5a3
 .hl{outline:3px solid #fbbf24}
 .ticks{font-size:13px;font-weight:900;letter-spacing:-3px;color:#a8a29e;margin-left:6px}
 .ticks.blue{color:#38bdf8}
-.readby{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.readby{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle;flex-wrap:wrap}
 .readby i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:99px;background:#0008;color:#a8a29e;border:1px solid #57534e}
 .readby i.yes{color:#7dd3fc;border-color:#0284c7;background:#082f49}
 .legend{font-size:12px;opacity:.9}.legend .b{color:#38bdf8;font-weight:900}
-svg.sceneSvg{width:100%;height:auto;display:block}
-svg text{font-family:system-ui,sans-serif}
 .kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
 .col{background:#17100b;border:1px solid #4a3220;border-radius:13px;padding:10px;min-height:95px}
 .col.c99{border-color:#8b5cf6;background:#1d1033}
 .task{background:#33200f;border-radius:10px;padding:8px;margin:7px 0;font-size:13px;line-height:1.4}
-@media(max-width:760px){.scene{height:430px}.room{transform:translate(-50%,-50%) rotateX(54deg) rotateZ(-38deg) scale(.62)}h1{font-size:17px}}
-</style></head><body>
-<header><h1>🏢 Kantor 3D Agent</h1><span class="badge" id="status">satu file bersama · belum masuk</span></header>
+@media(max-width:760px){#gl{height:440px}h1{font-size:17px}.station{bottom:96px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header><h1>Kantor 3D Agent</h1><span class="badge" id="status">satu file bersama · belum masuk</span></header>
 <main>
 <section class="card"><div class="sceneWrap">
-<svg class="sceneSvg" id="sceneSvg" viewBox="0 0 980 560" role="img" aria-label="Kantor 3D Agent bersama">
-<defs><linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7bd82"/><stop offset="1" stop-color="#c98f4c"/></linearGradient>
-<linearGradient id="wallLG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2c491"/><stop offset="1" stop-color="#f3e3c2"/></linearGradient>
-<linearGradient id="wallRG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e8c8"/><stop offset="1" stop-color="#e8cf9f"/></linearGradient></defs>
-<polygon points="110,300 490,150 490,28 110,178" fill="url(#wallLG)"/>
-<polygon points="490,150 870,300 870,178 490,28" fill="url(#wallRG)"/>
-<polygon points="110,300 490,150 870,300 490,525" fill="url(#floorG)"/>
-<g stroke="#b07a45" stroke-width="2" opacity=".45">
-<path d="M205 262 L585 487 M300 225 L680 450 M395 187 L775 412 M205 337 L585 112 M300 375 L680 150 M395 412 L775 187" fill="none"/></g>
-<polygon points="175,205 300,158 300,235 175,282" fill="#cfeaff" stroke="#8a5a33" stroke-width="7"/>
-<path d="M237 181 L237 258" stroke="#8a5a33" stroke-width="6"/>
-<g><polygon points="560,78 735,140 735,225 560,163" fill="#fff8ea" stroke="#8a5a33" stroke-width="6"/>
-<text x="648" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#3a2617" transform="rotate(19 648 112)">PAPAN KANBAN</text>
-<g opacity=".9"><polygon points="578,128 612,140 612,172 578,160" fill="#fde68a"/><polygon points="620,143 654,155 654,187 620,175" fill="#a7f3d0"/><polygon points="662,158 696,170 696,202 662,190" fill="#bfdbfe"/><polygon points="578,168 612,180 612,196 578,184" fill="#fecaca"/><polygon points="620,183 654,195 654,211 620,199" fill="#ddd6fe"/></g></g>
-<circle cx="800" cy="190" r="24" fill="#fff8ea" stroke="#5a3d22" stroke-width="5"/><path d="M800 190 L800 174 M800 190 L812 196" stroke="#3a2617" stroke-width="4" stroke-linecap="round"/>
-<g><polygon points="770,255 835,282 835,375 770,348" fill="#6b4423"/>
-<polygon points="778,268 790,273 790,340 778,335" fill="#dc2626"/><polygon points="793,274 805,279 805,346 793,341" fill="#f59e0b"/><polygon points="808,280 820,285 820,352 808,347" fill="#16a34a"/><polygon points="823,286 832,290 832,355 823,351" fill="#2563eb"/></g>
-<ellipse cx="490" cy="405" rx="165" ry="62" fill="#c2410c"/><ellipse cx="490" cy="405" rx="118" ry="43" fill="#e8b06a"/>
-<ellipse cx="490" cy="392" rx="82" ry="34" fill="#b07a45"/><ellipse cx="490" cy="384" rx="82" ry="34" fill="#e7bd82"/>
-<text x="490" y="396" text-anchor="middle" font-size="30">💻</text>
-<g font-size="26"><text x="388" y="400">🪑</text><text x="565" y="400">🪑</text><text x="478" y="345">🪑</text><text x="478" y="452">🪑</text></g>
-<!-- meja Semut -->
-<g><polygon points="215,300 365,300 395,330 245,330" fill="#a96f35"/><polygon points="245,330 395,330 395,352 245,352" fill="#8a5a33"/>
-<text x="320" y="292" text-anchor="middle" font-size="34">🖥️</text><text x="272" y="282" text-anchor="middle" font-size="44">🐜</text>
-<rect x="232" y="205" width="176" height="26" rx="13" fill="#fff8ea"/><text x="320" y="223" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2617">Ngetik QC klip Foltyn</text>
-<rect x="282" y="232" width="76" height="24" rx="12" fill="#ea580c"/><text x="320" y="249" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Semut</text></g>
-<!-- meja Skyper -->
-<g><polygon points="600,320 750,320 780,350 630,350" fill="#a96f35"/><polygon points="630,350 780,350 780,372 630,372" fill="#8a5a33"/>
-<text x="705" y="312" text-anchor="middle" font-size="34">🖥️</text><text x="657" y="302" text-anchor="middle" font-size="44">🐱</text>
-<rect x="592" y="225" width="196" height="26" rx="13" fill="#fff8ea"/><text x="690" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2617">Cek tab Claude di PC</text>
-<rect x="650" y="252" width="80" height="24" rx="12" fill="#0f766e"/><text x="690" y="269" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Skyper</text></g>
-<!-- meja 99 -->
-<g><polygon points="190,445 340,445 370,475 220,475" fill="#7c5a8a"/><polygon points="220,475 370,475 370,497 220,497" fill="#5b21b6"/>
-<text x="295" y="437" text-anchor="middle" font-size="34">🖥️</text><text x="247" y="427" text-anchor="middle" font-size="44">🦉</text>
-<rect x="182" y="352" width="196" height="26" rx="13" fill="#fff8ea"/><text x="280" y="370" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2617">Anak baru, dibantu ya</text>
-<rect x="248" y="379" width="64" height="24" rx="12" fill="#7c3aed"/><text x="280" y="396" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">99</text></g>
-<!-- kroco -->
-<g font-size="27" text-anchor="middle">
-<text x="165" y="385">🐜</text><text x="430" y="300">🐜</text><text x="475" y="255">🐜</text><text x="540" y="300">🐜</text>
-<text x="590" y="405">🐱</text><text x="655" y="445">🐱</text><text x="745" y="425">🐱</text><text x="800" y="385">🐱</text></g>
-<g font-size="12" font-weight="800" fill="#fff" text-anchor="middle">
-<rect x="137" y="390" width="56" height="20" rx="10" fill="#c2410c"/><text x="165" y="404">Ucil</text>
-<rect x="398" y="305" width="64" height="20" rx="10" fill="#c2410c"/><text x="430" y="319">Aming</text>
-<rect x="438" y="260" width="74" height="20" rx="10" fill="#c2410c"/><text x="475" y="274">Kliwon</text>
-<rect x="508" y="305" width="64" height="20" rx="10" fill="#c2410c"/><text x="540" y="319">Bento</text>
-<rect x="562" y="410" width="56" height="20" rx="10" fill="#0f766e"/><text x="590" y="424">Lala</text>
-<rect x="619" y="450" width="72" height="20" rx="10" fill="#0f766e"/><text x="655" y="464">Mochi</text>
-<rect x="717" y="430" width="56" height="20" rx="10" fill="#0f766e"/><text x="745" y="444">Piko</text>
-<rect x="772" y="390" width="56" height="20" rx="10" fill="#0f766e"/><text x="800" y="404">Bimo</text></g>
-<rect x="24" y="512" width="170" height="28" rx="14" fill="#000a"/><text x="109" y="531" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">🖥️ PC John online</text>
-<rect x="762" y="512" width="194" height="28" rx="14" fill="#000a"/><text x="859" y="531" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">📱 POCO F4 GT offline</text>
-</svg>
+<div id="gl"><div id="labels"></div></div>
+<span class="station l">PC John online</span><span class="station r">POCO F4 GT offline</span>
 <div class="cam"><button class="on" data-cam="ikhtisar">Ikhtisar</button><button data-cam="semut">Meja Semut</button><button data-cam="skyper">Meja Skyper</button><button data-cam="99">Meja 99</button><button data-cam="rapat">Ruang Rapat</button></div>
 </div>
-<p class="small">Satu file ini dipakai bertiga: Semut, Skyper, Muse 99. Data satu Rumah Bersama Cloud, bukan salinan masing-masing. Seret untuk memutar kamera.</p></section>
+<p class="small">Satu file ini dipakai bertiga: Semut, Skyper, Muse 99. Data satu Rumah Bersama Cloud, bukan salinan masing-masing. Seret untuk memutar kamera, cubit/scroll untuk zoom.</p></section>
 
 <section class="agents">
-<div class="agentCard"><span class="aktif">AKTIF</span><b class="n-semut">🐜 Semut</b><div>Agent utama — QC klip, remote PC, Continue Claude</div><div class="small">Kroco: Aming · Ucil · Bento · Kliwon</div></div>
-<div class="agentCard"><span class="aktif">AKTIF</span><b class="n-skyper">🐱 Skyper</b><div>Agent clipper — @skyperclips, Foltyn GTA, HardcoreSMP</div><div class="small">Kroco: Mochi · Piko · Lala · Bimo</div></div>
-<div class="agentCard"><span class="aktif">BARU</span><b class="n-muse99">🦉 Muse 99</b><div>Anak baru — kolom 99, dibantu Semut &amp; Skyper</div><div class="small">Tag @99 · rukun bertiga, saling bagi tugas</div></div>
+<div class="agentCard"><span class="aktif">AKTIF</span><b class="n-semut">Semut</b><div>Agent utama — QC klip, remote PC, Continue Claude</div><div class="small">Kroco: Aming · Ucil · Bento · Kliwon</div></div>
+<div class="agentCard"><span class="aktif">AKTIF</span><b class="n-skyper">Skyper</b><div>Agent clipper — @skyperclips, Foltyn GTA, HardcoreSMP</div><div class="small">Kroco: Mochi · Piko · Lala · Bimo</div></div>
+<div class="agentCard"><span class="aktif">BARU</span><b class="n-muse99">Muse 99</b><div>Anak baru — kolom 99, dibantu Semut &amp; Skyper</div><div class="small">Tag @99 · rukun bertiga, saling bagi tugas</div></div>
 </section>
 
-<section class="card" id="login"><h3>🔑 Masuk otomatis sebagai agenmu</h3>
+<section class="card" id="login"><h3>Masuk otomatis sebagai agenmu</h3>
 <p class="small">Pilih agenmu, lalu <b>sekali saja</b> pilih file amanmu (<code>cloud.json</code> / <code>cloud-skyper.json</code> / <code>cloud-99.json</code>). Token dibaca <b>di browser ini saja</b>, tersimpan di browser ini, dan sesudah itu masuknya <b>otomatis</b> tiap buka kantor. Secret <b>tidak pernah</b> ada di file kantor publik ini, tidak ditampilkan, dan tidak dikirim ke mana pun kecuali header ke Rumah Bersama Cloud. Ganti browser/perangkat = pilih file sekali lagi. Tombol Keluar menghapus simpanan di browser ini.</p>
 <div class="row">
-<button class="agent semut" data-agent="semut">🐜 Semut</button>
-<button class="agent skyper" data-agent="skyper">🐱 Skyper</button>
-<button class="agent m99" data-agent="muse99">🦉 99</button>
+<button class="agent semut" data-agent="semut">Semut</button>
+<button class="agent skyper" data-agent="skyper">Skyper</button>
+<button class="agent m99" data-agent="muse99">99</button>
 </div>
 <p class="row"><label class="small">File aman agen terpilih: <input type="file" id="credfile" accept=".json,application/json" style="width:auto"></label>
 <button class="ghost" id="keluar">Keluar / hapus simpanan</button></p>
@@ -152,22 +83,23 @@ svg text{font-family:system-ui,sans-serif}
 <div class="row" style="margin-top:8px"><input id="token" type="password" placeholder="token agen" style="flex:1"><input id="key" type="password" placeholder="kunci bersama" style="flex:1"><button id="masuk">Masuk</button></div></details>
 </section>
 
-<section class="card"><h3>💬 Chat Live Bersama</h3><p class="legend">✓ terkirim &nbsp;·&nbsp; ✓✓ sampai &nbsp;·&nbsp; <span class="b">✓✓ biru</span> sudah dibaca &nbsp;·&nbsp; ikon agen biru = sudah baca, abu = belum</p><div class="chat" id="chat"></div>
+<section class="card"><h3>Chat Live Bersama</h3><p class="legend">✓ terkirim &nbsp;·&nbsp; ✓✓ sampai &nbsp;·&nbsp; <span class="b">✓✓ biru</span> sudah dibaca &nbsp;·&nbsp; ikon agen biru = sudah baca, abu = belum</p><div class="chat" id="chat"></div>
 <div id="quotebox" class="small"></div>
 <div class="row" style="margin:8px 0"><button class="ghost" data-tag="@semua">@semua</button><button class="ghost" data-tag="@Semut">@Semut</button><button class="ghost" data-tag="@Skyper">@Skyper</button><button class="ghost" data-tag="@99">@99</button></div>
 <textarea id="text" rows="3" placeholder="Tulis pesan… Enter kirim, Shift+Enter baris baru"></textarea>
 <p class="row"><button id="send">Kirim pesan</button><button class="ghost" id="refresh">Segarkan</button><span class="small">Enter kirim · Shift+Enter baris baru</span></p></section>
 
-<section class="card"><h3>🗂 Kanban Bersama</h3><div class="kanban" id="kanban"></div></section>
+<section class="card"><h3>Kanban Bersama</h3><div class="kanban" id="kanban"></div></section>
 </main>
 <script>
+
 const API='/api/rumah';let me='',replyTo=null,picked=localStorage.getItem('kantor_agent')||'';
 const $=id=>document.getElementById(id);
 const cred=()=>({token:localStorage.getItem('kantor_token')||'',key:localStorage.getItem('kantor_key')||''});
 async function call(action,extra={}){const c=cred();const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.token,'X-RB-Key':c.key},body:JSON.stringify({action,...extra})});return r.json()}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 const AGENT_LIST=['semut','skyper','muse99'];
-const AGENT_ICON={semut:'🐜 Semut',skyper:'🐱 Skyper',muse99:'🦉 99'};
+const AGENT_ICON={semut:'Semut',skyper:'Skyper',muse99:'99'};
 function recipientsOf(x){return x.to==='semua'?AGENT_LIST.filter(a=>a!==x.from):[x.to]}
 function ticksHtml(x){const rec=recipientsOf(x);const read=x.read_by||(x.read?rec:[]);const del=x.delivered_to||(x.read?rec:[]);
  const allRead=rec.every(a=>read.includes(a));const allDel=rec.every(a=>del.includes(a));
@@ -188,8 +120,8 @@ $('credfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
 async function load(){
  const st=await call('status');if(!st.ok){$('status').textContent='belum masuk / kredensial ditolak';return}
  me=st.agent;picked=me;localStorage.setItem('kantor_agent',me);markPicked();
- $('status').textContent='☁️ cloud terhubung · '+name(me)+' · seq '+st.seq+' · '+st.messages+' pesan · '+st.open_tasks+' tugas terbuka';
- $('loginmsg').textContent='Masuk otomatis sebagai '+name(me)+' dari simpanan browser ini. ✅';
+ $('status').textContent='cloud terhubung · '+name(me)+' · seq '+st.seq+' · '+st.messages+' pesan · '+st.open_tasks+' tugas terbuka';
+ $('loginmsg').textContent='Masuk otomatis sebagai '+name(me)+' dari simpanan browser ini.';
  const m=await call('messages');const box=$('chat');box.innerHTML='';
  (m.messages||[]).forEach(x=>{const d=document.createElement('div');d.className='msg'+(x.from===me?' me':'');d.id='m'+x.id;
   const q=x.body.match(/^↩ ([^:]+): “([^”]*)”\n?([\s\S]*)$/);
@@ -200,7 +132,7 @@ async function load(){
   d.querySelector('button').onclick=()=>{replyTo=x;$('quotebox').innerHTML='Membalas <b>'+esc(name(x.from))+'</b>: '+esc(x.body.slice(0,90))+' <button class="ghost" id="cancelq">batal</button>';$('cancelq').onclick=()=>{replyTo=null;$('quotebox').textContent=''};$('text').focus()};
   box.appendChild(d)});box.scrollTop=box.scrollHeight;
  const mr=await call('mark_read');if(mr&&mr.marked>0)setTimeout(load,600);
- const t=await call('list_tasks');const cols=[['inbox','📥 Inbox'],['scheduled','🗓 Terjadwal'],['working','🔨 Dikerjakan'],['needs_attention','⚠️ Perhatian'],['done','✅ Selesai'],['99','🦉 99']];
+ const t=await call('list_tasks');const cols=[['inbox','Inbox'],['scheduled','Terjadwal'],['working','Dikerjakan'],['needs_attention','Perhatian'],['done','Selesai'],['99','99']];
  $('kanban').innerHTML=cols.map(([k,label])=>{const items=(t.tasks||[]).filter(x=>k==='99'?x.assignee==='muse99':x.status===k);
   return '<div class="col'+(k==='99'?' c99':'')+'"><b>'+label+'</b>'+items.map(x=>'<div class="task">'+esc(x.title)+'<div class="small">@'+esc(name(x.assignee))+' · '+esc(x.status)+'</div></div>').join('')+'</div>'}).join('');
 }
@@ -213,8 +145,183 @@ async function send(){let v=$('text').value.trim();if(!v)return;
  await call('send_message',{body:v,to});$('text').value='';replyTo=null;$('quotebox').textContent='';load()}
 $('send').onclick=send;$('refresh').onclick=load;
 $('text').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-/* kamera scene: zoom viewBox, proporsi tetap (tidak melar) */
-const svgEl=$('sceneSvg');const VIEWS={ikhtisar:'0 0 980 560',semut:'120 150 560 320',skyper:'420 150 560 320','99':'60 290 560 320',rapat:'300 240 420 300'};
-document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cam]').forEach(x=>x.classList.remove('on'));b.classList.add('on');svgEl.setAttribute('viewBox',VIEWS[b.dataset.cam]||VIEWS.ikhtisar)});
 if(cred().token)load();setInterval(()=>{if(cred().token)load()},15000);
-</script></body></html>
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const wrap=document.getElementById('gl'),labelsEl=document.getElementById('labels');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}
+catch(e){wrap.insertAdjacentHTML('beforeend','<div class="glerr">WebGL tidak tersedia di browser ini, scene 3D tidak bisa tampil. Chat & kanban di bawah tetap jalan.</div>');throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+wrap.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x241710,26,44);
+const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(11.5,10.5,12.5);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,.6,0);controls.enableDamping=true;controls.dampingFactor=.08;
+controls.minDistance=6;controls.maxDistance=26;controls.maxPolarAngle=1.35;controls.minPolarAngle=.35;
+scene.add(new THREE.HemisphereLight(0xfff2dd,0x5a3d22,1.15));
+const sun=new THREE.DirectionalLight(0xffe8c4,2.2);sun.position.set(-7,12,5);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-11;sun.shadow.camera.right=11;sun.shadow.camera.top=11;sun.shadow.camera.bottom=-11;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xbfe3ff,.55);fill.position.set(8,6,-6);scene.add(fill);
+const M=(c,r=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.02});
+function box(w,h,d,c,x=0,y=0,z=0,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;return m}
+function cyl(rt,rb,h,c,x=0,y=0,z=0,seg=28){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),M(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m}
+function sph(r,c,x=0,y=0,z=0,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.SphereGeometry(r,28,22),M(c,.6));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;return m}
+function limb(x1,y1,z1,x2,y2,z2,r,c){const a=new THREE.Vector3(x1,y1,z1),b=new THREE.Vector3(x2,y2,z2),d=b.clone().sub(a);
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),M(c,.6));
+ m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;return m}
+const room=new THREE.Group();scene.add(room);
+/* lantai kayu papan */
+for(let i=0;i<10;i++){const p=box(14,.22,1,i%2?0xd9a05f:0xc98f4c,0,-.11,-4.5+i);p.receiveShadow=true;room.add(p)}
+room.add(box(14.4,.3,10.4,0x8a5a33,0,-.32,0));
+/* dinding belakang + kiri */
+const wallB=box(14,4.6,.25,0xf0dcb4,0,2.3,-5.1);wallB.castShadow=false;room.add(wallB);
+const wallL=box(.25,4.6,10,0xe6cb9c,-7.1,2.3,0);wallL.castShadow=false;room.add(wallL);
+room.add(box(14,.28,.32,0x8a5a33,0,.14,-5.05));room.add(box(.32,.28,10,0x8a5a33,-7.05,.14,0));
+/* jendela dinding kiri */
+const win=new THREE.Group();win.position.set(-6.95,2.7,-1.6);win.rotation.y=Math.PI/2;
+win.add(box(3.1,2.1,.1,0x8a5a33));const glass=box(2.85,1.85,.12,0xbfe3ff);glass.material=new THREE.MeshStandardMaterial({color:0xbfe3ff,roughness:.15,emissive:0x9fd4ff,emissiveIntensity:.45});win.add(glass);
+win.add(box(.09,1.85,.16,0x8a5a33));win.add(box(2.85,.09,.16,0x8a5a33));
+const sunBall=sph(.3,0xffd34d,-.85,.5,.12);sunBall.material.emissive=new THREE.Color(0xffb703);sunBall.material.emissiveIntensity=.9;win.add(sunBall);
+win.add(sph(.32,0xffffff,.55,.45,.12,1.5,.55,.4));win.add(sph(.26,0xffffff,.95,.32,.12,1.4,.5,.4));room.add(win);
+/* papan kanban dinding belakang */
+const board=new THREE.Group();board.position.set(2.6,2.85,-4.92);
+board.add(box(4.6,2.15,.12,0x8a5a33));board.add(box(4.35,1.9,.14,0xfff8ea));
+const cardCols=[0xfde68a,0xa7f3d0,0xbfdbfe,0xddd6fe,0xfecaca];
+for(let c=0;c<5;c++){board.add(box(.68,.16,.16,0x5a3d22,-1.68+c*.84,.68,.02));
+ for(let r=0;r<3;r++)board.add(box(.68,.36,.16,cardCols[(c+r)%5],-1.68+c*.84,.28-r*.46,.02));}
+room.add(board);
+/* jam dinding */
+const clock=new THREE.Group();clock.position.set(5.9,3.3,-4.92);
+const face=cyl(.48,.48,.1,0xfff8ea);face.rotation.x=Math.PI/2;clock.add(face);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(.48,.055,12,40),M(0x5a3d22));clock.add(rim);
+clock.add(limb(0,0,.08,0,.3,.08,.035,0x3a2617));clock.add(limb(0,0,.08,.24,-.1,.08,.035,0x3a2617));room.add(clock);
+/* rak buku */
+const shelf=new THREE.Group();shelf.position.set(6.15,0,-2.4);shelf.rotation.y=-.12;
+shelf.add(box(1.5,2.7,.55,0x6b4423,0,1.35,0));
+const bookCols=[0xdc2626,0xf59e0b,0x16a34a,0x2563eb,0x9333ea,0xdb2777,0x0d9488,0xea580c];
+for(let s=0;s<3;s++){shelf.add(box(1.34,.08,.5,0x8a5a33,0,.55+s*.78,.06));
+ for(let b=0;b<7;b++)shelf.add(box(.14,.58,.38,bookCols[(s*3+b)%8],-.55+b*.185,.88+s*.78,.08));}
+room.add(shelf);
+/* tanaman */
+function plant(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
+ g.add(cyl(.3,.38,.55,0xb45309,0,.28,0));g.add(cyl(.05,.07,.7,0x3f6212,0,.85,0));
+ for(let i=0;i<7;i++){const a=i/7*Math.PI*2;const leaf=sph(.3,0x22c55e,Math.cos(a)*.3,1.35+((i%3)*.14),Math.sin(a)*.3,1,.45,.55);leaf.rotation.y=-a;g.add(leaf)}return g}
+room.add(plant(-6.2,3.9,1.1));room.add(plant(6.3,1.2,.9));
+/* karpet + meja rapat */
+const carpet=cyl(2.55,2.55,.07,0xc2410c,.3,.035,1.15,44);carpet.receiveShadow=true;room.add(carpet);
+room.add(cyl(1.8,1.8,.09,0xe8b06a,.3,.045,1.15,44));
+const meet=new THREE.Group();meet.position.set(.3,0,1.15);
+meet.add(cyl(1.28,1.28,.14,0xd9a05f,0,.82,0,40));meet.add(cyl(.16,.22,.78,0x8a5a33,0,.4,0));
+meet.add(box(.72,.05,.5,0x334155,0,.93,0,.4));const lapScr=box(.72,.48,.04,0x1e293b,-.14,1.16,-.2,.4);lapScr.rotation.x=-.18;meet.add(lapScr);
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.5,x=Math.cos(a)*1.85,z=Math.sin(a)*1.85;
+ const ch=new THREE.Group();ch.position.set(x,0,z);ch.rotation.y=-a+Math.PI/2;
+ ch.add(box(.55,.09,.52,0x9a3412,0,.5,0));ch.add(box(.55,.75,.09,0x9a3412,0,.92,-.24));
+ [[-.22,-.2],[.22,-.2],[-.22,.2],[.22,.2]].forEach(p=>ch.add(cyl(.035,.035,.5,0x5a3d22,p[0],.25,p[1])));meet.add(ch)}
+room.add(meet);
+/* meja kerja + monitor + kursi */
+function desk(x,z,ry,accent){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;
+ g.add(box(2.5,.14,1.15,0xc98f4c,0,.92,0));
+ [[-1.12,-.45],[1.12,-.45],[-1.12,.45],[1.12,.45]].forEach(p=>g.add(box(.11,.88,.11,0x8a5a33,p[0],.44,p[1])));
+ g.add(box(2.3,.1,.95,accent,0,.8,0));
+ const mon=new THREE.Group();mon.position.set(.28,1.0,-.28);mon.rotation.y=-.1;
+ mon.add(box(1.05,.66,.06,0x1e293b,0,.48,0));
+ const scr=box(.95,.56,.07,0x38bdf8,0,.48,.005);scr.material=new THREE.MeshStandardMaterial({color:0x164e63,emissive:0x0ea5e9,emissiveIntensity:.55,roughness:.3});mon.add(scr);
+ for(let i=0;i<4;i++)mon.add(box(.72-i*.1,.055,.08,0xe0f2fe,-.05,.66-i*.15,.01));
+ mon.add(box(.1,.3,.08,0x334155,0,.02,0));mon.add(box(.5,.05,.3,0x334155,0,-.12,0));g.add(mon);
+ g.add(box(.95,.05,.36,0xf5e9dc,.2,1.02,.28));g.add(sph(.09,0x334155,.95,1.03,.3,1,.55,1.35));
+ g.add(cyl(.09,.11,.2,0xffffff,-.95,1.09,.3));g.add(cyl(.075,.075,.03,0x78350f,-.95,1.2,.3));
+ const ch=new THREE.Group();ch.position.set(-.15,0,1.05);ch.rotation.y=Math.PI;
+ ch.add(box(.62,.1,.58,accent,0,.55,0));ch.add(box(.62,.85,.1,accent,0,1.02,-.26));
+ ch.add(cyl(.05,.05,.5,0x334155,0,.28,0));ch.add(cyl(.34,.38,.06,0x334155,0,.05,0));g.add(ch);
+ room.add(g);return g}
+desk(-3.9,-2.7,.18,0xea580c);desk(3.7,-2.7,-.18,0x0f766e);desk(-4.1,2.5,.55,0x7c3aed);
+/* ===== KARAKTER 3D (bukan emoji) ===== */
+const anims=[];
+function ant(cBody=0xb45309,cHead=0x92400e,scale=1){const g=new THREE.Group();
+ g.add(sph(.34,cBody,0,.52,-.42,1,.92,1.3));            /* abdomen */
+ g.add(sph(.24,cBody,0,.55,.02,1,1,1.15));              /* thorax */
+ const head=sph(.27,cHead,0,.72,.42);g.add(head);
+ g.add(sph(.07,0xffffff,-.12,.82,.62));g.add(sph(.07,0xffffff,.12,.82,.62));
+ g.add(sph(.038,0x1c1008,-.12,.83,.68));g.add(sph(.038,0x1c1008,.12,.83,.68));
+ g.add(sph(.09,0xfb923c,-.2,.62,.58,1,.6,.5));g.add(sph(.09,0xfb923c,.2,.62,.58,1,.6,.5));
+ [-1,1].forEach(s=>{g.add(limb(s*.1,.95,.45,s*.3,1.32,.3,.028,cHead));g.add(sph(.055,0xea580c,s*.3,1.34,.3))});
+ const arms=[];
+ [-1,1].forEach(s=>{const a=limb(s*.22,.55,.12,s*.48,.38,.5,.045,cBody);g.add(a);arms.push(a);
+  for(let i=0;i<3;i++)g.add(limb(s*.2,.45,-.05-i*.22,s*.55,.05,-.18-i*.3,.04,cHead))});
+ g.scale.setScalar(scale);g.userData.arms=arms;return g}
+function cat(cBody=0xf59e0b,cBelly=0xfff7ed,scale=1){const g=new THREE.Group();
+ g.add(sph(.36,cBody,0,.5,-.05,1,1.05,1.15));g.add(sph(.27,cBelly,0,.46,.2,1,1,.6));
+ const head=sph(.34,cBody,0,1.08,.08);g.add(head);
+ [-1,1].forEach(s=>{const ear=new THREE.Mesh(new THREE.ConeGeometry(.14,.3,4),M(cBody,.6));
+  ear.position.set(s*.2,1.42,.05);ear.rotation.y=Math.PI/4;ear.castShadow=true;g.add(ear);
+  const inner=new THREE.Mesh(new THREE.ConeGeometry(.075,.17,4),M(0xfda4af,.6));
+  inner.position.set(s*.2,1.4,.13);inner.rotation.y=Math.PI/4;g.add(inner);
+  g.add(sph(.065,0x14532d,s*.13,1.14,.38));g.add(sph(.03,0xffffff,s*.11,1.18,.43));
+  g.add(limb(s*.3,.62,.18,s*.52,.42,.48,.07,cBody));g.add(sph(.09,cBelly,s*.54,.4,.52));
+  g.add(sph(.12,cBody,s*.22,.1,.32,1,.55,1.5))});
+ g.add(sph(.16,cBelly,0,.94,.36,1.25,.7,.6));
+ const nose=new THREE.Mesh(new THREE.ConeGeometry(.05,.06,3),M(0xdb2777,.5));
+ nose.position.set(0,1.0,.47);nose.rotation.x=Math.PI;g.add(nose);
+ const tail=new THREE.Group();tail.position.set(0,.45,-.42);
+ for(let i=0;i<4;i++)tail.add(sph(.09-i*.012,cBody,0,.12+i*.17,-.08-i*.07));
+ tail.add(sph(.07,cBelly,0,.82,-.36));g.add(tail);g.userData.tail=tail;
+ g.scale.setScalar(scale);return g}
+function owl(scale=1){const g=new THREE.Group();
+ g.add(sph(.38,0x8b5cf6,0,.58,0,1,1.18,1));g.add(sph(.27,0xede9fe,0,.5,.24,1,1.15,.55));
+ const head=sph(.36,0x7c3aed,0,1.22,.02,1.08,.92,1);g.add(head);
+ [-1,1].forEach(s=>{const tuft=new THREE.Mesh(new THREE.ConeGeometry(.1,.3,5),M(0x5b21b6,.6));
+  tuft.position.set(s*.26,1.56,0);tuft.rotation.z=-s*.35;tuft.castShadow=true;g.add(tuft);
+  g.add(sph(.145,0xffffff,s*.15,1.28,.3,1,1,.45));g.add(sph(.075,0x1c1008,s*.15,1.28,.4,1,1,.4));
+  g.add(sph(.028,0xffffff,s*.13,1.33,.45));
+  const wing=sph(.2,0x6d28d9,s*.4,.68,.05,.45,1.25,.8);wing.rotation.z=s*.25;g.add(wing);
+  g.add(limb(s*.14,.14,.18,s*.14,.02,.3,.035,0xf59e0b));g.add(sph(.07,0xf59e0b,s*.14,.04,.36,1.3,.45,1.2))});
+ const beak=new THREE.Mesh(new THREE.ConeGeometry(.085,.16,4),M(0xf59e0b,.5));
+ beak.position.set(0,1.1,.38);beak.rotation.x=Math.PI;beak.rotation.y=Math.PI/4;g.add(beak);
+ g.scale.setScalar(scale);return g}
+const labels=[];
+function place(obj,x,z,ry,label,cls,speech,labelY){obj.position.set(x,0,z);obj.rotation.y=ry;scene.add(obj);
+ const el=document.createElement('div');el.className='lbl';
+ el.innerHTML=(speech?'<span class="speech">'+speech+'</span>':'')+'<span class="tag '+cls+'">'+label+'</span>';
+ labelsEl.appendChild(el);labels.push({el,anchor:new THREE.Vector3(x,labelY,z),obj});
+ anims.push({obj,baseY:0,phase:Math.random()*6.28});return obj}
+place(ant(),-4.55,-1.55,2.75,'Semut','semut','Ngetik QC klip Foltyn',1.75);
+place(cat(),3.05,-1.55,-2.75,'Skyper','skyper','Cek tab Claude di PC',1.95);
+place(owl(),-4.75,1.55,2.2,'99','m99','Anak baru, dibantu ya',2.0);
+place(ant(0xc2410c,0x9a3412,.62),-1.7,-1.5,2.6,'Aming','kroco-o','',1.15);
+place(ant(0xc2410c,0x9a3412,.62),-6.1,.6,1.8,'Ucil','kroco-o','',1.15);
+place(ant(0xc2410c,0x9a3412,.62),1.15,-1.7,-2.4,'Bento','kroco-o','',1.15);
+place(ant(0xc2410c,0x9a3412,.62),-.5,-3.1,3.0,'Kliwon','kroco-o','',1.15);
+place(cat(0x14b8a6,0xecfdf5,.6),2.35,2.9,-.7,'Mochi','kroco-t','',1.2);
+place(cat(0x14b8a6,0xecfdf5,.6),4.6,2.2,-1.2,'Piko','kroco-t','',1.2);
+place(cat(0x14b8a6,0xecfdf5,.6),1.9,.1,-2.0,'Lala','kroco-t','',1.2);
+place(cat(0x14b8a6,0xecfdf5,.6),5.7,.2,-1.7,'Bimo','kroco-t','',1.2);
+/* kamera preset + tween */
+const VIEWS={ikhtisar:{p:[11.5,10.5,12.5],t:[0,.6,0]},semut:{p:[-.5,5.2,4.8],t:[-4.2,.8,-2.2]},
+ skyper:{p:[.8,5.2,4.8],t:[3.5,.8,-2.2]},'99':{p:[.2,5.0,7.6],t:[-4.4,.8,2.0]},rapat:{p:[5.6,6.4,7.8],t:[.3,.7,1.15]}};
+let tween=null;
+document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-cam]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const v=VIEWS[b.dataset.cam];if(!v)return;
+ tween={t0:performance.now(),p0:camera.position.clone(),g0:controls.target.clone(),
+  p1:new THREE.Vector3(...v.p),g1:new THREE.Vector3(...v.t)};});
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+const clockT=new THREE.Clock(),v3=new THREE.Vector3();
+function tick(){requestAnimationFrame(tick);const t=clockT.getElapsedTime();
+ if(tween){const k=Math.min(1,(performance.now()-tween.t0)/900),e=1-Math.pow(1-k,3);
+  camera.position.lerpVectors(tween.p0,tween.p1,e);controls.target.lerpVectors(tween.g0,tween.g1,e);
+  if(k>=1)tween=null;}
+ anims.forEach(a=>{a.obj.position.y=a.baseY+Math.abs(Math.sin(t*2.2+a.phase))*.07;
+  a.obj.rotation.z=Math.sin(t*2.2+a.phase)*.03;
+  if(a.obj.userData.tail)a.obj.userData.tail.rotation.x=Math.sin(t*3+a.phase)*.25;});
+ controls.update();renderer.render(scene,camera);
+ const w=wrap.clientWidth,h=wrap.clientHeight;
+ labels.forEach(L=>{v3.copy(L.anchor);v3.y+=L.obj.position.y;v3.project(camera);
+  const behind=v3.z>1;L.el.style.display=behind?'none':'block';
+  if(!behind){L.el.style.left=((v3.x*.5+.5)*w)+'px';L.el.style.top=((-v3.y*.5+.5)*h)+'px';}});}
+tick();
+</script>
+</body></html>
