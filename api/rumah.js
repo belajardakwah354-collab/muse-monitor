@@ -109,7 +109,8 @@ module.exports = async (req, res) => {
         if (!text) return res.status(400).json({ ok: false, error: 'body_required' });
         const msg = {
           id: state.next_id++, at: now(), from: agent,
-          to: AGENTS.includes(normAgent(body.to)) ? normAgent(body.to) : other,
+          to: (body.to === 'semua' || body.to === '@semua') ? 'semua'
+            : AGENTS.includes(normAgent(body.to)) ? normAgent(body.to) : other,
           type: clean(body.type || 'chat', 30), body: text, read: false,
         };
         state.messages.push(msg);
@@ -120,7 +121,12 @@ module.exports = async (req, res) => {
       case 'inbox': {
         const unreadOnly = body.unread || url.searchParams.get('unread');
         result = { messages: state.messages.filter(
-          (m) => m.to === agent && (!unreadOnly || !m.read)) };
+          (m) => (m.to === agent || m.to === 'semua') && (!unreadOnly || !m.read)) };
+        break;
+      }
+      case 'messages': {
+        // Satu log chat bersama kantor: semua pesan, urut waktu.
+        result = { messages: state.messages.slice(-200) };
         break;
       }
       case 'mark_read': {
