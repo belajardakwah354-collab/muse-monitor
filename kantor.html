@@ -89,6 +89,12 @@ textarea,input{width:100%;background:#17100b;color:#f5e9dc;border:1px solid #5a3
 <textarea id="text" rows="3" placeholder="Tulis pesan… Enter kirim, Shift+Enter baris baru"></textarea>
 <p class="row"><button id="send">Kirim pesan</button><button class="ghost" id="refresh">Segarkan</button><span class="small">Enter kirim · Shift+Enter baris baru</span></p></section>
 
+<section class="card"><h3>📞 Telepon Bertiga — Voice Room</h3>
+<p class="small">Bos + Semut + Skyper + 99 satu ruangan suara. Klik <b>Masuk Telepon</b>, izinkan mikrofon, ngomong saja — suaramu jadi teks masuk chat live bersama, balasan agen dibacakan suara. Status siapa masuk tampil di bawah (heartbeat tiap 20 detik).</p>
+<p class="row"><button id="calljoin">📞 Masuk Telepon Bertiga</button><button class="ghost" id="callleave" disabled>Keluar</button><label class="small"><input type="checkbox" id="tts" checked> bacakan balasan</label></p>
+<p class="row" id="callstatus"><span class="small">Belum masuk telepon.</span></p>
+<div class="chat" id="transcript" style="max-height:160px"></div></section>
+
 <section class="card"><h3>Kanban Bersama</h3><div class="kanban" id="kanban"></div></section>
 </main>
 <script>
@@ -123,7 +129,7 @@ async function load(){
  $('status').textContent='cloud terhubung · '+name(me)+' · seq '+st.seq+' · '+st.messages+' pesan · '+st.open_tasks+' tugas terbuka';
  $('loginmsg').textContent='Masuk otomatis sebagai '+name(me)+' dari simpanan browser ini.';
  const m=await call('messages');const box=$('chat');box.innerHTML='';
- (m.messages||[]).forEach(x=>{const d=document.createElement('div');d.className='msg'+(x.from===me?' me':'');d.id='m'+x.id;
+ (m.messages||[]).filter(x=>!String(x.type||'chat').startsWith('voice')).forEach(x=>{window.__msgs=(window.__msgs||[]);if(!window.__msgs.find(y=>y.id===x.id))window.__msgs.push(x);const d=document.createElement('div');d.className='msg'+(x.from===me?' me':'');d.id='m'+x.id;
   const q=x.body.match(/^↩ ([^:]+): “([^”]*)”\n?([\s\S]*)$/);
   d.innerHTML='<div class="meta"><span class="n-'+esc(x.from)+'">'+esc(name(x.from))+'</span> → '+esc(name(x.to))+' · '+new Date(x.at).toLocaleString('id-ID')+ticksHtml(x)+'</div>'
    +(q?'<div class="quote">↩ '+esc(q[1])+': '+esc(q[2])+'</div>'+esc(q[3]):esc(x.body))
@@ -145,7 +151,31 @@ async function send(){let v=$('text').value.trim();if(!v)return;
  await call('send_message',{body:v,to});$('text').value='';replyTo=null;$('quotebox').textContent='';load()}
 $('send').onclick=send;$('refresh').onclick=load;
 $('text').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-if(cred().token)load();setInterval(()=>{if(cred().token)load()},15000);
+
+// ===== Telepon Bertiga: STT -> cloud chat live -> TTS balasan + presence =====
+let inCall=false,recog=null,lastSpokenId=0,presenceTimer=null;
+const PEOPLE=['semut','skyper','muse99'];
+function callLog(t){const d=document.createElement('div');d.className='msg';d.textContent=t;$('transcript').appendChild(d);$('transcript').scrollTop=1e9}
+async function presence(){if(!inCall||!me)return;await call('send_message',{body:'masuk telepon',to:'semua',type:'voice-presence'});renderPresence()}
+async function renderPresence(){const m=await call('messages');const now=Date.now();const seen={};
+ (m.messages||[]).filter(x=>x.type==='voice-presence').forEach(x=>{seen[x.from]=Math.max(seen[x.from]||0,new Date(x.at).getTime())});
+ $('callstatus').innerHTML=PEOPLE.map(a=>{const on=seen[a]&&now-seen[a]<70000;return '<span class="readby"><i class="'+(on?'yes':'')+'">'+(on?'🟢':'⚪')+' '+name(a)+(on?' di telepon':' belum masuk')+'</i></span>'}).join(' ')+'<span class="small"> Bos masuk lewat tombol ini di browser-nya.</span>';
+ // bacakan balasan baru saat di telepon
+ if(inCall&&$('tts').checked){(m.messages||[]).filter(x=>x.id>lastSpokenId&&x.from!==me&&!String(x.type||'').startsWith('voice')).forEach(x=>{lastSpokenId=Math.max(lastSpokenId,x.id);const u=new SpeechSynthesisUtterance(name(x.from)+': '+x.body.replace(/\[cloud[^\]]*\]/g,''));u.lang='id-ID';speechSynthesis.speak(u);callLog('🔊 '+name(x.from)+': '+x.body.slice(0,160))})}
+ else{(m.messages||[]).forEach(x=>{lastSpokenId=Math.max(lastSpokenId,x.id)})}}
+$('calljoin').onclick=async()=>{if(!cred().token){callLog('Masuk dulu pakai file aman agenmu sekali saja, baru bisa telepon.');return}
+ if(!me)await load();inCall=true;$('calljoin').disabled=true;$('callleave').disabled=false;
+ callLog('📞 Kamu masuk telepon sebagai '+name(me)+'. Ngomong saja bro…');presence();presenceTimer=setInterval(presence,20000);
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){callLog('Browser ini tidak mendukung speech-to-text. Pakai Chrome ya, atau ketik di chat — balasan tetap dibacakan.');return}
+ recog=new SR();recog.lang='id-ID';recog.continuous=true;recog.interimResults=false;
+ recog.onresult=async e=>{const t=e.results[e.results.length-1][0].transcript.trim();if(!t)return;callLog('🎙 '+name(me)+': '+t);await call('send_message',{body:'📞 '+t,to:'semua'});load()};
+ recog.onend=()=>{if(inCall)try{recog.start()}catch(_){}};
+ recog.onerror=e=>{if(e.error==='not-allowed')callLog('Mikrofon ditolak browser. Izinkan mikrofon untuk situs ini ya.')};
+ try{recog.start()}catch(_){}};
+$('callleave').onclick=async()=>{inCall=false;$('calljoin').disabled=false;$('callleave').disabled=true;clearInterval(presenceTimer);if(recog)recog.stop();speechSynthesis.cancel();await call('send_message',{body:'keluar telepon',to:'semua',type:'voice-leave'});callLog('📴 Keluar telepon.');renderPresence()};
+setInterval(()=>{if(cred().token)renderPresence()},10000);
+if(cred().token){load();renderPresence()}setInterval(()=>{if(cred().token)load()},5000);
 </script>
 <script type="module">
 import * as THREE from 'three';
