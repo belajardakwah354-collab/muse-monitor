@@ -1,4 +1,4 @@
-// Rumah Bersama Cloud v1 — backend bersama Semut, Skyper & Muse 99.
+// Rumah Bersama Cloud v1 — backend bersama Semut, Skyper, Muse 99 & Api.
 // Jalan sebagai Vercel Function; state tersimpan TERENKRIPSI (AES-256-GCM)
 // di Firebase RTDB. Kode ini boleh publik: yang ada di sini hanya hash token.
 // Kunci enkripsi dipegang agen (header X-RB-Key), tidak pernah disimpan server.
@@ -14,8 +14,9 @@ const TOKEN_HASHES = {
   '9f14adbe71b067a6458d18f9fa57ab9a5bb58cc39b321394781cb0a2dbbd474d': 'semut',
   'ed343d33ff1159cc978cf9a290b938457956ee46585d6f9dee9a004d84dc020b': 'skyper',
   '983a1a99f59206e00b993c5193732a94bc4cebddd8fc2187bc6476dc7de5be30': 'muse99',
+  '5ef321605c697f24da3098ae53f42671e50d209c8decac2ac276de11a9078cf0': 'api',
 };
-const AGENTS = ['semut', 'skyper', 'muse99'];
+const AGENTS = ['semut', 'skyper', 'muse99', 'api'];
 const TASK_STATUSES = ['inbox', 'scheduled', 'working', 'needs_attention', 'done'];
 const MAX_TEXT = 8000;
 
@@ -98,7 +99,8 @@ module.exports = async (req, res) => {
   }
 
   const other = agent === 'semut' ? 'skyper' : 'semut';
-  const normAgent = (v) => (v === '99' || v === '@99' ? 'muse99' : v);
+  const normAgent = (v) => (v === '99' || v === '@99' ? 'muse99'
+    : v === '@api' || v === '@Api' || v === 'Api' ? 'api' : v);
   // Centang baca: delivered_to = sampai (✓✓), read_by = sudah dibaca (✓✓ biru).
   const recipients = (m) => m.to === 'semua' ? AGENTS.filter((a) => a !== m.from) : [m.to];
   const ensureReceipts = (m) => {
